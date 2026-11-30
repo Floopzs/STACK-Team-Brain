@@ -666,11 +666,6 @@
       color: var(--navy);
     }
 
-    .task-effort {
-      font-size: 10.5px;
-      color: var(--text-muted);
-    }
-
     /* COMPACT SCROLLABLE ANNOUNCEMENTS COLUMN */
     .ann-list {
       display: flex;
@@ -1281,7 +1276,6 @@
             <select class="select-pill" id="sortSelect" aria-label="Sort tasks">
               <option value="priority">Sort: priority ▾</option>
               <option value="deadline">Sort: deadline ▾</option>
-              <option value="effort">Sort: largest first ▾</option>
             </select>
           </div>
 
@@ -1420,14 +1414,6 @@
         <div class="form-field">
           <label for="manualDueInput">Due date &amp; time</label>
           <input type="datetime-local" id="manualDueInput" required />
-        </div>
-        <div class="form-field">
-          <label for="manualEffortSelect">Effort</label>
-          <select id="manualEffortSelect">
-            <option value="Large">Large · ~3 h</option>
-            <option value="Medium" selected>Medium · ~2 h</option>
-            <option value="Small">Small · ~30 min</option>
-          </select>
         </div>
         <div class="btn-pair">
           <button type="button" class="btn-outline-md" data-close-modal="addDeadlineModal">Cancel</button>
@@ -1580,8 +1566,6 @@
             title: "Problem set 04",
             dueDate: `${tueStr}T23:59`,
             postedDate: `${monStr}T09:00`,
-            effortLabel: "Large",
-            effortMinutes: 180,
             urgencyScore: 92,
             mergedCount: 2,
             isCompleted: false,
@@ -1598,8 +1582,6 @@
             title: "Lab report — Modul 4",
             dueDate: `${wedStr}T18:00`,
             postedDate: `${monStr}T10:20`,
-            effortLabel: "Medium",
-            effortMinutes: 120,
             urgencyScore: 81,
             mergedCount: 1,
             isCompleted: false,
@@ -1616,8 +1598,6 @@
             title: "Reading reflection",
             dueDate: `${friStr}T20:00`,
             postedDate: `${monStr}T11:15`,
-            effortLabel: "Small",
-            effortMinutes: 30,
             urgencyScore: 68,
             mergedCount: 1,
             isCompleted: false,
@@ -1634,8 +1614,6 @@
             title: "Kuis Turunan Parsial",
             dueDate: `${thuStr}T16:00`,
             postedDate: `${monStr}T12:00`,
-            effortLabel: "Small",
-            effortMinutes: 45,
             urgencyScore: 74,
             mergedCount: 1,
             isCompleted: false,
@@ -1768,11 +1746,7 @@
             state.courses = extPayload.courses;
           }
           if (Array.isArray(extPayload.items) && extPayload.items.length > 0) {
-            state.items = extPayload.items.map((item) => ({
-              ...item,
-              effortLabel: item.effortLabel || (item.type === "EXAM" ? "Large" : "Medium"),
-              effortMinutes: item.effortMinutes || (item.type === "EXAM" ? 180 : 120)
-            }));
+            state.items = extPayload.items;
             state.usingSampleData = false;
             document.getElementById("lastSyncedLabel").textContent = "Synced just now";
           }
@@ -1789,32 +1763,12 @@
         return true;
       }
 
-      function inferEffort(item) {
-        if (item.effortLabel && item.effortMinutes) {
-          const hrs = item.effortMinutes >= 60
-            ? `~${Math.round(item.effortMinutes / 60)}h`
-            : `~${item.effortMinutes}m`;
-          return { label: item.effortLabel, duration: hrs, minutes: item.effortMinutes };
-        }
-        const titleLower = (item.title || "").toLowerCase();
-        if (item.type === "EXAM" || /project|problem set|laporan besar|uts|uas/i.test(titleLower)) {
-          return { label: "Large", duration: "~3h", minutes: 180 };
-        }
-        if (/reflection|kuis|quiz|absen|survey/i.test(titleLower)) {
-          return { label: "Small", duration: "~30m", minutes: 30 };
-        }
-        return { label: "Medium", duration: "~2h", minutes: 120 };
-      }
-
-      function computeCombinedPriority(item) {
-        const effort = inferEffort(item);
-        const effortBoost = effort.minutes >= 180 ? 25 : effort.minutes >= 120 ? 15 : 5;
+      function getPriorityValues(item) {
         const baseUrgency = Number(item.urgencyScore) || 50;
         const dueMs = item.dueDate ? Date.parse(item.dueDate) : Number.MAX_SAFE_INTEGER;
         return {
-          score: baseUrgency + effortBoost,
-          dueMs,
-          effortMinutes: effort.minutes
+          score: baseUrgency,
+          dueMs
         };
       }
 
@@ -1914,13 +1868,10 @@
         }
 
         filtered.sort((a, b) => {
-          const pa = computeCombinedPriority(a);
-          const pb = computeCombinedPriority(b);
+          const pa = getPriorityValues(a);
+          const pb = getPriorityValues(b);
           if (state.sortBy === "deadline") {
             return pa.dueMs - pb.dueMs;
-          }
-          if (state.sortBy === "effort") {
-            return pb.effortMinutes - pa.effortMinutes || pa.dueMs - pb.dueMs;
           }
           return pb.score - pa.score || pa.dueMs - pb.dueMs;
         });
@@ -1934,7 +1885,6 @@
         container.innerHTML = filtered
           .map((item, idx) => {
             const num = String(idx + 1).padStart(2, "0");
-            const effort = inferEffort(item);
             const platformDisplay =
               item.sourcePlatform === "Google Classroom" ? "Classroom" : item.sourcePlatform;
             const secondBadge = item.secondaryPlatform ? ` · ${item.secondaryPlatform} ↗` : " ↗";
@@ -1962,7 +1912,6 @@
                 </div>
                 <div class="task-right">
                   <div class="task-due">${escapeHtml(formatTaskDue(item.dueDate))}</div>
-                  <div class="task-effort">${escapeHtml(effort.label)} · ${escapeHtml(effort.duration)}</div>
                 </div>
               </div>
             `;
@@ -2319,13 +2268,12 @@
           return "Zero active tasks right now.";
         }
 
-        if (/most urgent|priority|first|hardest|largest|next task/i.test(q)) {
+        if (/most urgent|priority|first|next task/i.test(q)) {
           const sorted = [...activeTasks].sort(
-            (a, b) => computeCombinedPriority(b).score - computeCombinedPriority(a).score
+            (a, b) => getPriorityValues(b).score - getPriorityValues(a).score
           );
           const top = sorted[0];
-          const effort = inferEffort(top);
-          return `Top priority: "${top.title}" (${top.courseName}, ${effort.label} ${effort.duration}), due ${formatTaskDue(top.dueDate)}.`;
+          return `Top priority: "${top.title}" (${top.courseName}), due ${formatTaskDue(top.dueDate)}.`;
         }
 
         if (/count|how many|summary|this week|deadline/i.test(q)) {
@@ -2559,8 +2507,6 @@
           title: cleaned.slice(0, 72),
           dueDate,
           postedDate: new Date().toISOString(),
-          effortLabel: "Medium",
-          effortMinutes: 120,
           urgencyScore: 80,
           mergedCount: 1,
           isCompleted: false,
@@ -2592,8 +2538,6 @@
         const title = document.getElementById("manualTitleInput").value.trim();
         const courseRaw = document.getElementById("manualCourseInput").value.trim();
         const dueDate = document.getElementById("manualDueInput").value;
-        const effortLabel = document.getElementById("manualEffortSelect").value;
-        const effortMinutes = effortLabel === "Large" ? 180 : effortLabel === "Small" ? 30 : 120;
 
         const codeMatch = courseRaw.match(/^([A-Z]{2,4}\d{4})\s*(.*)$/i);
         const courseCode = codeMatch ? codeMatch[1].toUpperCase() : "GEN";
@@ -2609,8 +2553,6 @@
           title,
           dueDate,
           postedDate: new Date().toISOString(),
-          effortLabel,
-          effortMinutes,
           urgencyScore: 75,
           mergedCount: 1,
           isCompleted: false,
