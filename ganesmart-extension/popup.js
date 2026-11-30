@@ -50,6 +50,16 @@ function isWithinInterval(item, windowSettings) {
 
   const todayStartMs = new Date().setHours(0, 0, 0, 0);
   const maxMs = todayStartMs + days * 24 * 60 * 60 * 1000;
+
+  // Always keep uncompleted overdue assignments visible so backfilled past due dates do not disappear
+  if (
+    !item.isCompleted &&
+    itemMs < todayStartMs &&
+    (item.type === "ASSIGNMENT" || item.type === "EXAM")
+  ) {
+    return true;
+  }
+
   return itemMs >= todayStartMs && itemMs <= maxMs;
 }
 
@@ -57,13 +67,15 @@ function formatDue(iso) {
   if (!iso) return "No due date";
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleString("en-GB", {
+  const formatted = d.toLocaleString("en-GB", {
     weekday: "short",
     day: "2-digit",
     month: "short",
+    year: d.getFullYear() !== new Date().getFullYear() ? "numeric" : undefined,
     hour: "2-digit",
     minute: "2-digit"
   });
+  return d.getTime() < Date.now() ? `${formatted} (Overdue)` : formatted;
 }
 
 function escapeHtml(str = "") {

@@ -105,7 +105,6 @@ function fallbackParseText(rawText = "") {
   };
 }
 
-// Sends ONLY the single announcement/subject snippet to Gemini and discards rawText immediately after
 async function parseWithGeminiEphemeral(rawText, apiKey, model) {
   if (!apiKey || !rawText) {
     return fallbackParseText(rawText);
@@ -180,7 +179,6 @@ function matchCourse(courses, candidateCode, fallbackText = "", candidateCourseN
   };
 }
 
-// Keeps only permitted fields (never tokens, passwords, grades, transcripts, or student IDs)
 function sanitizeStrippedPayload(record) {
   return {
     id: record.id,
@@ -541,11 +539,14 @@ async function ingestExtractedBatch(batch) {
     const urgencyScore = computeUrgencyScore(type, dueDate, cand.urgencyScore || 0);
 
     const outlookConvId = cand.outlookTarget?.convId || "";
+    const classroomRelPath = cand.classroomTarget?.relativePath || "";
     const courseKey =
       course.code === "GEN" && course.name ? `${course.code}:${course.name.toLowerCase()}` : course.code;
 
     const dedupeKey = outlookConvId
       ? `Outlook|${outlookConvId}`
+      : classroomRelPath
+      ? `Classroom|${classroomRelPath}`
       : type === "SCHEDULE"
       ? `${courseKey}|${dueDate || ""}|${normalizeTitleKey(title)}`
       : `${courseKey}|${normalizeTitleKey(title)}`;
@@ -553,6 +554,9 @@ async function ingestExtractedBatch(batch) {
     const existingIdx = nextItems.findIndex((existing) => {
       if (existing.outlookTarget?.convId && outlookConvId) {
         return existing.outlookTarget.convId === outlookConvId && !existing.isCompleted;
+      }
+      if (existing.classroomTarget?.relativePath && classroomRelPath) {
+        return existing.classroomTarget.relativePath === classroomRelPath && !existing.isCompleted;
       }
       const existingCourseKey =
         existing.courseCode === "GEN" && existing.courseName
@@ -617,7 +621,6 @@ async function ingestExtractedBatch(batch) {
     }
   }
 
-  // Sort active items first; dated deadlines sort chronologically, while undated items (e.g., important mails) sort by importance score descending
   nextItems.sort((a, b) => {
     if (a.isCompleted !== b.isCompleted) return a.isCompleted ? 1 : -1;
     if (a.dueDate && b.dueDate) {

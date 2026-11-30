@@ -45,9 +45,26 @@ if (!window.__ganesmartLoaded) {
     des: 12, desember: 12, dec: 12, december: 12
   };
 
+  const WEEKDAY_MAP = {
+    sun: 0, sunday: 0, min: 0, minggu: 0, ahad: 0,
+    mon: 1, monday: 1, sen: 1, senin: 1,
+    tue: 2, tues: 2, tuesday: 2, sel: 2, selasa: 2,
+    wed: 3, wednesday: 3, rab: 3, rabu: 3,
+    thu: 4, thur: 4, thurs: 4, thursday: 4, kam: 4, kamis: 4,
+    fri: 5, friday: 5, jum: 5, jumat: 5, "jum'at": 5,
+    sat: 6, saturday: 6, sab: 6, sabtu: 6
+  };
+
   const SHORT_MONTH_LABELS = [
     "", "Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"
   ];
+
+  function formatLocalYmd(dateObj) {
+    const yyyy = dateObj.getFullYear();
+    const mm = String(dateObj.getMonth() + 1).padStart(2, "0");
+    const dd = String(dateObj.getDate()).padStart(2, "0");
+    return `${yyyy}-${mm}-${dd}`;
+  }
 
   // --- 1. EDUNEX PARSER (Unsubmitted assignments + /assignment/take/<id> deep links) ---
   function parseEdunexDate(rawDate) {
@@ -317,16 +334,11 @@ if (!window.__ganesmartLoaded) {
     const now = new Date();
 
     if (/^today\b/i.test(clean)) {
-      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(
-        now.getDate()
-      ).padStart(2, "0")}`;
+      return formatLocalYmd(now);
     }
 
     if (/^tomorrow\b/i.test(clean)) {
-      const tmrw = new Date(now.getTime() + 24 * 60 * 60 * 1000);
-      return `${tmrw.getFullYear()}-${String(tmrw.getMonth() + 1).padStart(2, "0")}-${String(
-        tmrw.getDate()
-      ).padStart(2, "0")}`;
+      return formatLocalYmd(new Date(now.getTime() + 24 * 60 * 60 * 1000));
     }
 
     const m = clean.match(
@@ -357,7 +369,7 @@ if (!window.__ganesmartLoaded) {
       return `${String(hours).padStart(2, "0")}:${mins}`;
     }
 
-    const m24 = dueLine.match(/\b(\d{1,2}):(\d{2})\b/);
+    const m24 = dueLine.match(/\b(\d{1,2})[:.](\d{2})\b/);
     if (m24) {
       return `${String(Number(m24[1])).padStart(2, "0")}:${m24[2]}`;
     }
@@ -470,42 +482,52 @@ if (!window.__ganesmartLoaded) {
   }
 
   // --- 4. GOOGLE CLASSROOM TO-DO PARSER (Assigned & Missing unsubmitted work) ---
-  function parseClassroomDateLine(rawLine = "") {
+  function resolveWeekdayDate(targetDayIdx, isMissingView = false) {
+    const now = new Date();
+    const todayIdx = now.getDay();
+    let diff = (targetDayIdx - todayIdx + 7) % 7;
+    if (isMissingView) {
+      diff = diff === 0 ? -7 : diff - 7;
+    } else if (diff === 0) {
+      diff = 7;
+    }
+    return formatLocalYmd(new Date(now.getTime() + diff * 24 * 60 * 60 * 1000));
+  }
+
+  function parseClassroomDateLine(rawLine = "", options = {}) {
+    const { isMissingView = false } = options;
     const clean = String(rawLine).replace(/\s+/g, " ").trim();
-    if (!clean || /^no due date$/i.test(clean) || /^tidak ada batas waktu$/i.test(clean)) {
+    if (!clean || /\b(no due date|tidak ada batas waktu)\b/i.test(clean)) {
       return null;
     }
 
     const now = new Date();
-    const timeStr = parseTeamsDueTime(clean.replace(/(\d{1,2})\.(\d{2})/, "$1:$2"));
+    const timeStr = parseTeamsDueTime(clean);
 
+    // 1. Relative day keywords ("Due Today", "Tomorrow", "Hari ini", "Besok", "Kemarin")
     if (/\b(today|hari ini)\b/i.test(clean)) {
-      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(
-        now.getDate()
-      ).padStart(2, "0")}T${timeStr}`;
+      return `${formatLocalYmd(now)}T${timeStr}`;
     }
 
     if (/\b(tomorrow|besok)\b/i.test(clean)) {
-      const tmrw = new Date(now.getTime() + 24 * 60 * 60 * 1000);
-      return `${tmrw.getFullYear()}-${String(tmrw.getMonth() + 1).padStart(2, "0")}-${String(
-        tmrw.getDate()
-      ).padStart(2, "0")}T${timeStr}`;
+      return `${formatLocalYmd(new Date(now.getTime() + 24 * 60 * 60 * 1000))}T${timeStr}`;
     }
 
     if (/\b(yesterday|kemarin)\b/i.test(clean)) {
-      const yest = new Date(now.getTime() - 24 * 60 * 60 * 1000);
-      return `${yest.getFullYear()}-${String(yest.getMonth() + 1).padStart(2, "0")}-${String(
-        yest.getDate()
-      ).padStart(2, "0")}T${timeStr}`;
+      return `${formatLocalYmd(new Date(now.getTime() - 24 * 60 * 60 * 1000))}T${timeStr}`;
     }
 
+    // 2. Explicit Month + Day ("Due Dec 4", "Sunday, Dec 6", "Dec 4, 2026")
     const mdy = clean.match(
-      /\b(Jan|Feb|Mar|Apr|May|Mei|Jun|Jul|Aug|Agu|Sep|Oct|Okt|Nov|Dec|Des)[a-z]*\s+(\d{1,2})(?:,?\s+(20\d{2}))?\b/i
+      /\b(Jan|Feb|Mar|Apr|May|Mei|Jun|Jul|Aug|Agu|Sep|Oct|Okt|Nov|Dec|Des)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(20\d{2}))?\b/i
     );
     if (mdy) {
       const monthNum = MONTH_MAP[mdy[1].toLowerCase()];
       const dayNum = Number(mdy[2]);
-      const yearNum = mdy[3] ? Number(mdy[3]) : now.getFullYear();
+      let yearNum = mdy[3] ? Number(mdy[3]) : now.getFullYear();
+      if (!mdy[3] && !isMissingView && now.getMonth() + 1 >= 11 && monthNum <= 2) {
+        yearNum += 1;
+      }
       if (monthNum && dayNum >= 1 && dayNum <= 31) {
         return `${yearNum}-${String(monthNum).padStart(2, "0")}-${String(dayNum).padStart(
           2,
@@ -514,31 +536,72 @@ if (!window.__ganesmartLoaded) {
       }
     }
 
+    // 3. Explicit Day + Month ("Kamis, 21 November 2019", "4 Des", "4 Dec, 23:59")
     const dmy = clean.match(
-      /\b(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Mei|Jun|Jul|Aug|Agu|Sep|Oct|Okt|Nov|Dec|Des)[a-z]*(?:,?\s+(20\d{2}))?\b/i
+      /\b(\d{1,2})(?:st|nd|rd|th)?\s+(Jan|Feb|Mar|Apr|May|Mei|Jun|Jul|Aug|Agu|Sep|Oct|Okt|Nov|Dec|Des)[a-z]*\.?(?:,?\s+(20\d{2}))?\b/i
     );
     if (dmy) {
       const dayNum = Number(dmy[1]);
       const monthNum = MONTH_MAP[dmy[2].toLowerCase()];
-      const yearNum = dmy[3] ? Number(dmy[3]) : now.getFullYear();
+      let yearNum = dmy[3] ? Number(dmy[3]) : now.getFullYear();
+      if (!dmy[3] && !isMissingView && now.getMonth() + 1 >= 11 && monthNum <= 2) {
+        yearNum += 1;
+      }
       if (monthNum && dayNum >= 1 && dayNum <= 31) {
         return `${yearNum}-${String(monthNum).padStart(2, "0")}-${String(dayNum).padStart(
           2,
           "0"
         )}T${timeStr}`;
       }
+    }
+
+    // 4. Relative weekday ("Due Wednesday", "Due Friday, 11:59 PM", "Tenggat Rabu")
+    const weekdayMatch = clean.match(
+      /\b(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sun|Mon|Tue|Tues|Wed|Thu|Thur|Thurs|Fri|Sat|Minggu|Senin|Selasa|Rabu|Kamis|Jumat|Jum'at|Sabtu|Min|Sen|Sel|Rab|Kam|Jum|Sab)\b/i
+    );
+    if (weekdayMatch) {
+      const dayIdx = WEEKDAY_MAP[weekdayMatch[1].toLowerCase()];
+      if (dayIdx !== undefined) {
+        return `${resolveWeekdayDate(dayIdx, isMissingView)}T${timeStr}`;
+      }
+    }
+
+    // 5. Same-day clock time only ("Due 11:59 PM", "Due 23:59", "Tenggat 23.59")
+    if (/\b(due|tenggat|batas waktu)\b/i.test(clean) && /\b\d{1,2}[:.]\d{2}\b/.test(clean)) {
+      return `${formatLocalYmd(now)}T${timeStr}`;
     }
 
     return null;
   }
 
-  function extractCleanTextWithoutIcons(el) {
-    if (!el) return "";
-    const clone = el.cloneNode(true);
+  function extractNodeLinesUsingTextContent(rootEl) {
+    if (!rootEl) return [];
+    const clone = rootEl.cloneNode(true);
     clone
-      .querySelectorAll('[aria-hidden="true"], .google-symbols, .material-icons, i')
+      .querySelectorAll('[aria-hidden="true"], .google-symbols, .material-icons, i, svg')
       .forEach((icon) => icon.remove());
-    return (clone.innerText || clone.textContent || "").replace(/\s+/g, " ").trim();
+
+    // Read leaf <p>/<span>/<div> elements via textContent so collapsed (display:none) accordion rows still yield clean lines
+    const leafBlocks = [...clone.querySelectorAll("p, span, div")].filter(
+      (el) => el.children.length === 0 && (el.textContent || "").trim().length > 0
+    );
+
+    if (leafBlocks.length > 0) {
+      const lines = [];
+      for (const el of leafBlocks) {
+        const subLines = (el.textContent || "")
+          .split(/\n+/)
+          .map((s) => s.replace(/\s+/g, " ").trim())
+          .filter(Boolean);
+        lines.push(...subLines);
+      }
+      if (lines.length > 0) return lines;
+    }
+
+    return (clone.textContent || "")
+      .split(/\n+/)
+      .map((s) => s.replace(/\s+/g, " ").trim())
+      .filter(Boolean);
   }
 
   function buildClassroomTargetInfo(rawHref) {
@@ -566,8 +629,66 @@ if (!window.__ganesmartLoaded) {
     };
   }
 
+  function extractClassroomDueDateFromRow(row, allLines, isMissingView) {
+    const ariaLabels = [
+      row.getAttribute("aria-label") || "",
+      ...[...row.querySelectorAll("[aria-label]")].map((el) => el.getAttribute("aria-label") || "")
+    ]
+      .map((s) => s.replace(/\s+/g, " ").trim())
+      .filter(Boolean);
+
+    for (const label of ariaLabels) {
+      if (/\b(due|tenggat|batas waktu)\b/i.test(label)) {
+        const parsed = parseClassroomDateLine(label, { isMissingView });
+        if (parsed) return parsed;
+      }
+    }
+
+    const nonPostedLines = allLines.filter(
+      (l) => !/^(posted|diposting|edited|diedit)\b/i.test(l)
+    );
+
+    // 1. Prioritize lines explicitly prefixed with "Due" / "Tenggat"
+    for (const line of nonPostedLines) {
+      if (/\b(due|tenggat|batas waktu)\b/i.test(line)) {
+        const parsed = parseClassroomDateLine(line, { isMissingView });
+        if (parsed) return parsed;
+      }
+    }
+
+    // 2. Check standalone date/weekday lines (e.g., "Sunday, Dec 6", "Tomorrow", "Dec 4, 11:59 PM")
+    for (const line of nonPostedLines) {
+      const parsed = parseClassroomDateLine(line, { isMissingView });
+      if (parsed) return parsed;
+    }
+
+    // 3. Check adjacent pairs in case Classroom split date ("Sunday, Dec 6") and time ("11:59 PM") into separate spans
+    for (let i = 0; i < nonPostedLines.length - 1; i++) {
+      const combined = `${nonPostedLines[i]} ${nonPostedLines[i + 1]}`;
+      const parsed = parseClassroomDateLine(combined, { isMissingView });
+      if (parsed) return parsed;
+    }
+
+    return null;
+  }
+
+  function triggerFullClick(el) {
+    if (!el) return;
+    ["mousedown", "mouseup", "click"].forEach((evtType) => {
+      el.dispatchEvent(
+        new MouseEvent(evtType, {
+          bubbles: true,
+          cancelable: true,
+          view: window,
+          button: 0
+        })
+      );
+    });
+  }
+
   async function extractGoogleClassroomTasks() {
     const path = window.location.pathname.toLowerCase();
+    const isMissingView = path.includes("/missing");
     const activeTab = document.querySelector(
       '[role="tab"][aria-selected="true"], a[aria-current="page"]'
     );
@@ -577,17 +698,18 @@ if (!window.__ganesmartLoaded) {
       return [];
     }
 
+    // Expand collapsed accordions ("This week", "Next week", "Earlier", "No due date")
     const collapsedSections = [...document.querySelectorAll('[aria-expanded="false"]')].filter(
       (el) => {
         if (el.hasAttribute("aria-haspopup") || el.closest("header, nav")) return false;
-        const txt = (el.innerText || "").trim();
-        return txt.length > 0 && txt.length < 60;
+        const txt = (el.textContent || "").trim();
+        return txt.length > 0 && txt.length < 80;
       }
     );
 
     if (collapsedSections.length > 0) {
-      collapsedSections.forEach((el) => el.click());
-      await new Promise((r) => setTimeout(r, 650));
+      collapsedSections.forEach((el) => triggerFullClick(el));
+      await new Promise((r) => setTimeout(r, 700));
     }
 
     const anchors = [
@@ -607,51 +729,45 @@ if (!window.__ganesmartLoaded) {
       if (seen.has(relativePath)) continue;
       seen.add(relativePath);
 
-      const row =
-        a.closest('li[data-role="task-row"], [role="listitem"], li') ||
-        a.parentElement?.parentElement ||
-        a;
+      // Find the exact individual task row (never an outer section container holding multiple links)
+      let row = a.closest('li[data-role="task-row"]');
+      if (!row) {
+        let cur = a.parentElement;
+        while (cur && cur !== document.body) {
+          const linkCount = cur.querySelectorAll(
+            'a[href*="/c/"][href*="/a/"], a[href*="/c/"][href*="/sa/"]'
+          ).length;
+          if (linkCount > 1) break;
+          row = cur;
+          if (cur.tagName === "LI" || cur.getAttribute("role") === "listitem") break;
+          cur = cur.parentElement;
+        }
+      }
+      if (!row) row = a;
 
-      const pNodes = [...row.querySelectorAll("p")];
-      const cleanParagraphs = pNodes
-        .map((p) => extractCleanTextWithoutIcons(p))
-        .filter(Boolean);
+      const allLines = extractNodeLinesUsingTextContent(row);
+      const dueDate = extractClassroomDueDateFromRow(row, allLines, isMissingView);
 
-      const title = cleanParagraphs[0] || extractCleanTextWithoutIcons(a) || "Classroom Assignment";
-      const nonPostedParagraphs = cleanParagraphs
-        .slice(1)
-        .filter((txt) => !/^(posted|diposting)\b/i.test(txt));
+      const isDueOrMetaLine = (txt) =>
+        /^(posted|diposting|edited|diedit|due|due date|tenggat|batas waktu|assigned|missing|ditugaskan|tidak ada)\b/i.test(
+          txt
+        ) || parseClassroomDateLine(txt, { isMissingView }) !== null;
 
-      const courseName = nonPostedParagraphs[0] || "Google Classroom";
-      const postedLine =
-        cleanParagraphs.find((txt) => /^(posted|diposting)\b/i.test(txt)) || "";
-      const postedDate = parseClassroomDateLine(postedLine) || new Date().toISOString();
+      const contentLines = allLines.filter((txt) => !isDueOrMetaLine(txt));
+      const title = contentLines[0] || "Classroom Assignment";
+      const courseName =
+        contentLines.slice(1).find((txt) => !/^\(.*\)$/.test(txt)) || "Google Classroom";
 
-      const rowClone = row.cloneNode(true);
-      rowClone
-        .querySelectorAll('[aria-hidden="true"], .google-symbols, .material-icons, i')
-        .forEach((icon) => icon.remove());
-
-      const allLines = (rowClone.innerText || rowClone.textContent || "")
-        .split(/\n+/)
-        .map((s) => s.replace(/\s+/g, " ").trim())
-        .filter(Boolean);
-
-      const dueCandidateLine =
-        allLines.find(
-          (l) =>
-            !cleanParagraphs.includes(l) &&
-            !/^(posted|diposting|assigned|missing|ditugaskan|tidak ada)\b/i.test(l)
-        ) || "";
-
-      const dueDate = parseClassroomDateLine(dueCandidateLine);
+      const postedLine = allLines.find((txt) => /^(posted|diposting)\b/i.test(txt)) || "";
+      const postedDate =
+        parseClassroomDateLine(postedLine, { isMissingView: true }) || new Date().toISOString();
 
       const codeMatch = `${courseName} ${title}`.match(/\b([A-Z]{2,4}\d{4})\b/);
       const courseCode = codeMatch ? codeMatch[1].toUpperCase() : null;
 
       candidates.push({
         sourcePlatform: "Google Classroom",
-        pipeline: path.includes("/missing") ? "Classroom Missing" : "Classroom Assigned",
+        pipeline: isMissingView ? "Classroom Missing" : "Classroom Assigned",
         courseCode,
         courseName,
         type: /\b(exam|ujian|kuis|quiz|uts|uas)\b/i.test(title) ? "EXAM" : "ASSIGNMENT",
@@ -692,10 +808,7 @@ if (!window.__ganesmartLoaded) {
 
     const timeOnly = text.match(/\b(\d{1,2}:\d{2})\b/);
     if (timeOnly) {
-      const yyyy = now.getFullYear();
-      const mm = String(now.getMonth() + 1).padStart(2, "0");
-      const dd = String(now.getDate()).padStart(2, "0");
-      return `${yyyy}-${mm}-${dd}T${timeOnly[1].padStart(5, "0")}`;
+      return `${formatLocalYmd(now)}T${timeOnly[1].padStart(5, "0")}`;
     }
 
     return now.toISOString();
@@ -718,7 +831,6 @@ if (!window.__ganesmartLoaded) {
     let score = 0;
     const reasons = [];
 
-    // 1. Explicit Outlook Flag / Pin / High Importance / Important Folder
     const hasNativeMarker =
       /\b(flagged|pinned|high importance|ditandai|disematkan|prioritas tinggi)\b/i.test(ariaLabel);
     if (hasNativeMarker || isImportantFolder) {
@@ -726,7 +838,6 @@ if (!window.__ganesmartLoaded) {
       reasons.push(isImportantFolder ? "Important Folder" : "Flagged/Pinned");
     }
 
-    // 2. Noise & Bulk Blast Penalties (unless explicitly Flagged/Pinned)
     const isBulkNoReply = /\b(no[\s-]?reply|noreply|do[\s-]?not[\s-]?reply|suara itb|newsletter|digest|promotions)\b/i.test(
       sender
     );
@@ -739,7 +850,6 @@ if (!window.__ganesmartLoaded) {
       if (isNoiseTopic) score -= 55;
     }
 
-    // 3. Enrolled / ITB Course Code Match (e.g., FI1101, MA1101, WI1102)
     const codeMatch = combined.match(/\b([A-Z]{2,4}\d{4})\b/);
     const courseCode = codeMatch ? codeMatch[1].toUpperCase() : null;
     if (courseCode) {
@@ -747,7 +857,6 @@ if (!window.__ganesmartLoaded) {
       reasons.push(`Course ${courseCode}`);
     }
 
-    // 4. High-Priority Academic Assessment, Deadline, or Class Enrollment Action
     const highPriorityAcademic = /\b(midterm|final exam|uts|uas|ujian|kuis|quiz|tugas|assignment|homework|deadline|due date|submission|praktikum|modul|score announcement|nilai|added you to|kuliah pengganti|reschedule|dibatalkan|canceled)\b/i.test(
       `${subject} ${metaAndPreview}`
     );
@@ -756,7 +865,6 @@ if (!window.__ganesmartLoaded) {
       reasons.push("Academic Action/Exam");
     }
 
-    // 5. Personal / Lecturer Sender (academic degrees or non-noreply individual)
     const hasAcademicDegree = /\b(S\.T\.|M\.T\.|M\.Sc\.|M\.Eng\.|Ph\.?D\.?|Dr\.|Prof\.|Ir\.)\b/i.test(
       sender
     );
@@ -796,13 +904,11 @@ if (!window.__ganesmartLoaded) {
     const seen = new Set();
 
     for (const row of rows) {
-      // Never read inside the email reading pane
       if (row.closest('[role="main"] [role="region"], .ReadingPaneContainer')) continue;
 
       const convId = row.getAttribute("data-convid") || "";
       const ariaLabel = (row.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim();
 
-      // Strip avatar initials and action buttons so line 0 is the true sender name
       const clone = row.cloneNode(true);
       clone
         .querySelectorAll(
@@ -831,7 +937,6 @@ if (!window.__ganesmartLoaded) {
         isImportantFolder
       });
 
-      // Strict threshold: only keep truly important emails (score >= 50)
       if (score < 50) continue;
 
       const postedDate = parseOutlookRowDate(`${metaAndPreview} ${ariaLabel}`);
@@ -865,7 +970,6 @@ if (!window.__ganesmartLoaded) {
       });
     }
 
-    // Sort most important first, then newest received date
     scoredCandidates.sort((a, b) => {
       if ((b.urgencyScore || 0) !== (a.urgencyScore || 0)) {
         return (b.urgencyScore || 0) - (a.urgencyScore || 0);
