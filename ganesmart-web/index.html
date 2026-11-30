@@ -1,0 +1,2685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ganesmart — Your campus, connected</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #283959;
+      --white: #FFFFFF;
+      --slate: #BAC2D4;
+      --navy-hover: #1f2d47;
+      --navy-tint: rgba(40, 57, 89, 0.08);
+      --border-soft: rgba(40, 57, 89, 0.18);
+      --text-muted: rgba(40, 57, 89, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 400;
+      background-color: var(--slate);
+      color: var(--navy);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    strong, b, h1, h2, h3, .font-bold {
+      font-weight: 700;
+    }
+
+    button, select, input, textarea {
+      font-family: 'Inter', sans-serif;
+      color: var(--navy);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* TOP NAVIGATION BAR */
+    .topbar {
+      background-color: var(--navy);
+      color: var(--white);
+      height: 56px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .hamburger-btn {
+      background: transparent;
+      border: none;
+      color: var(--white);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+
+    .brand-tagline {
+      font-size: 12px;
+      color: var(--slate);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .team-badge {
+      color: var(--white);
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 13px;
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: none;
+      color: var(--slate);
+      font-size: 13px;
+      cursor: pointer;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-tab.active {
+      color: var(--white);
+      font-weight: 700;
+      border-bottom-color: var(--white);
+    }
+
+    .ext-pill {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ext-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--slate);
+    }
+
+    .ext-dot.live {
+      background: #4ade80;
+    }
+
+    /* SHELL LAYOUT */
+    .app-shell {
+      display: flex;
+      flex: 1;
+      min-height: calc(100vh - 56px);
+    }
+
+    /* LEFT SIDEBAR */
+    .sidebar {
+      width: 210px;
+      flex-shrink: 0;
+      background-color: var(--navy);
+      color: var(--white);
+      padding: 20px 16px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: width 0.2s ease, padding 0.2s ease;
+    }
+
+    .sidebar.collapsed {
+      width: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .sidebar-header h2 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
+
+    .sidebar-header p {
+      font-size: 11px;
+      color: var(--slate);
+    }
+
+    .source-card {
+      background-color: var(--white);
+      color: var(--navy);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .source-card-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .source-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: var(--navy);
+      color: var(--white);
+      border: none;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .source-check.off {
+      background-color: var(--white);
+      color: transparent;
+      border: 1.5px solid var(--navy);
+    }
+
+    .source-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .source-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .btn-navy-sm {
+      background-color: var(--navy);
+      color: var(--white);
+      border: 1px solid var(--navy);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      width: 100%;
+      margin-top: 2px;
+    }
+
+    .btn-navy-sm:hover {
+      background-color: var(--navy-hover);
+    }
+
+    .btn-outline-sm {
+      background-color: var(--white);
+      color: var(--navy);
+      border: 1px solid var(--border-soft);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      width: 100%;
+      margin-top: 2px;
+    }
+
+    .btn-outline-sm:hover {
+      background-color: var(--navy-tint);
+    }
+
+    .sidebar-footer-actions {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-white-full {
+      background-color: var(--white);
+      color: var(--navy);
+      border: none;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-white-full:hover {
+      background-color: #f1f4f9;
+    }
+
+    .sidebar-footnote {
+      font-size: 10px;
+      color: var(--slate);
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+
+    /* MAIN CONTENT AREA */
+    .main-area {
+      flex: 1;
+      padding: 24px 28px 40px;
+      max-width: 1320px;
+    }
+
+    /* WELCOME HEADER */
+    .welcome-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .welcome-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .welcome-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .sync-cluster {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sync-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .btn-sync-now {
+      background-color: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 22px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-sync-now:hover {
+      background-color: var(--navy-hover);
+    }
+
+    /* DASHBOARD CARDS */
+    .card {
+      background-color: var(--white);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 1px 3px rgba(40, 57, 89, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-navy {
+      background-color: var(--navy);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* TOP GRID: TASKS + ANNOUNCEMENTS (Equal height stretch) */
+    .grid-top {
+      display: grid;
+      grid-template-columns: 1.55fr 0.85fr;
+      gap: 18px;
+      margin-bottom: 18px;
+      align-items: stretch;
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .section-caption {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* TABS & FILTERS */
+    .tab-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-tab {
+      border-radius: 7px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border-soft);
+      background-color: var(--white);
+      color: var(--navy);
+    }
+
+    .pill-tab.active {
+      background-color: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+      flex-wrap: wrap;
+    }
+
+    .filter-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .select-pill {
+      border: 1px solid var(--border-soft);
+      background-color: var(--white);
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    /* TASK LIST */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .task-row {
+      display: grid;
+      grid-template-columns: 26px 22px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 4px;
+      border-bottom: 1px solid var(--border-soft);
+      transition: background-color 0.2s ease;
+    }
+
+    .task-row.flash-highlight {
+      background-color: var(--navy-tint);
+      border-radius: 8px;
+    }
+
+    .task-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .task-index {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .task-checkbox {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1.5px solid var(--slate);
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--white);
+    }
+
+    .task-checkbox:checked {
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .task-checkbox:checked::after {
+      content: "✓";
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .task-main-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .task-main-title.completed {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    .task-sub-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .task-right {
+      text-align: right;
+    }
+
+    .task-due {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .task-effort {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ANNOUNCEMENTS COLUMN (Matched height with Tasks) */
+    .ann-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .ann-list {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .ann-item {
+      padding: 11px 6px;
+      border-bottom: 1px solid var(--border-soft);
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background-color 0.15s ease;
+    }
+
+    .ann-item:hover {
+      background-color: var(--navy-tint);
+    }
+
+    .ann-item.highlighted {
+      background-color: var(--slate);
+      margin: 8px 0;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border-bottom: none;
+    }
+
+    .ann-item.highlighted:hover {
+      opacity: 0.92;
+    }
+
+    .ann-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ann-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .ann-body {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .ann-actions-footer {
+      margin-top: auto;
+      padding-top: 12px;
+    }
+
+    .ann-actions-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .btn-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-outline-md {
+      background-color: var(--white);
+      color: var(--navy);
+      border: 1px solid var(--border-soft);
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-outline-md:hover {
+      background-color: var(--navy-tint);
+    }
+
+    /* MIDDLE GRID: CALENDAR + ASK GANESMART */
+    .grid-mid {
+      display: grid;
+      grid-template-columns: 1.55fr 0.85fr;
+      gap: 18px;
+      margin-bottom: 18px;
+      align-items: stretch;
+    }
+
+    .cal-header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cal-split {
+      display: grid;
+      grid-template-columns: 235px 1fr;
+      gap: 22px;
+      margin-top: 14px;
+      flex: 1;
+    }
+
+    .month-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .month-label {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .month-arrows {
+      display: flex;
+      gap: 4px;
+    }
+
+    .arrow-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      background: var(--white);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px 2px;
+      text-align: center;
+      font-size: 11.5px;
+    }
+
+    .cal-dow {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding-bottom: 4px;
+    }
+
+    .cal-day {
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      font-size: 11.5px;
+    }
+
+    .cal-day.muted {
+      color: var(--slate);
+    }
+
+    .cal-day.in-week {
+      background-color: var(--slate);
+      font-weight: 700;
+    }
+
+    .cal-day.selected-day {
+      background-color: var(--navy);
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .cal-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: var(--navy);
+      position: absolute;
+      bottom: 3px;
+    }
+
+    .cal-day.selected-day .cal-dot {
+      background-color: var(--white);
+    }
+
+    .cal-today-label {
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .cal-academic-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* THIS WEEK AGENDA */
+    .week-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .week-row {
+      display: grid;
+      grid-template-columns: 62px 1fr;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 11.5px;
+    }
+
+    .week-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .week-day-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .week-events {
+      color: var(--navy);
+      line-height: 1.45;
+    }
+
+    .cal-footer-link {
+      text-align: right;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    /* ASK GANESMART CARD */
+    .ask-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .ask-desc {
+      font-size: 12px;
+      color: var(--slate);
+      line-height: 1.45;
+    }
+
+    .ask-chat-log {
+      margin: 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 185px;
+      overflow-y: auto;
+    }
+
+    .ask-bubble {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      line-height: 1.4;
+    }
+
+    .ask-bubble.user {
+      background: var(--white);
+      color: var(--navy);
+      font-weight: 700;
+      align-self: flex-end;
+    }
+
+    .ask-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ask-input-wrap {
+      display: flex;
+      gap: 6px;
+    }
+
+    .ask-input {
+      flex: 1;
+      background-color: var(--white);
+      color: var(--navy);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12px;
+    }
+
+    .ask-send-btn {
+      background-color: var(--slate);
+      color: var(--navy);
+      border: none;
+      border-radius: 8px;
+      padding: 0 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ask-sources {
+      font-size: 10.5px;
+      color: var(--slate);
+    }
+
+    /* BOTTOM BANNER: YOUR NEXT CLASS */
+    .next-class-card {
+      background-color: var(--white);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .next-class-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .next-class-name {
+      font-size: 13px;
+      color: var(--navy);
+      margin-top: 3px;
+    }
+
+    .next-class-links {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .btn-view-files {
+      background-color: var(--white);
+      color: var(--navy);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 9px 22px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-view-files:hover {
+      background-color: var(--navy-tint);
+    }
+
+    /* MODALS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(40, 57, 89, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--white);
+      color: var(--navy);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 540px;
+      padding: 22px;
+      box-shadow: 0 12px 32px rgba(40, 57, 89, 0.25);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-head h3 {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .form-field {
+      margin-bottom: 12px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+    }
+
+    .privacy-list {
+      font-size: 12.5px;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .course-pill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 12.5px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy);
+      color: var(--white);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(40, 57, 89, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 1024px) {
+      .grid-top,
+      .grid-mid {
+        grid-template-columns: 1fr;
+      }
+      .cal-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .sidebar {
+        display: none;
+      }
+      .sidebar.mobile-open {
+        display: flex;
+        position: fixed;
+        top: 56px;
+        bottom: 0;
+        left: 0;
+        z-index: 50;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-group">
+        <button id="toggleSidebarBtn" class="hamburger-btn" aria-label="Toggle sidebar">☰</button>
+        <span class="brand-name" id="brandHomeBtn">ganesmart</span>
+      </div>
+      <div class="brand-tagline">
+        <span>Your campus, connected</span>
+        <span class="team-badge">i'm stacking it !!!</span>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <span class="ext-pill" id="extensionStatusPill" title="Chrome extension bridge status">
+        <span class="ext-dot" id="extensionStatusDot"></span>
+        <span id="extensionStatusText">Local mode</span>
+      </span>
+      <button class="nav-tab active" id="navDashboardBtn">Dashboard</button>
+      <button class="nav-tab" id="navPrivacyBtn">Sources &amp; privacy</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2>Sources &amp; privacy</h2>
+        <p>Choose apps to sync.</p>
+      </div>
+
+      <!-- Edunex -->
+      <div class="source-card">
+        <div class="source-card-top">
+          <button class="source-check" data-source-toggle="edunexEnabled" title="Toggle Edunex">✓</button>
+          <span class="source-title">Edunex</span>
+        </div>
+        <div class="source-desc">Direct sync · all courses<br />No screen scanning</div>
+        <button class="btn-navy-sm" data-sync-platform="Edunex">Sync courses →</button>
+      </div>
+
+      <!-- SIX -->
+      <div class="source-card">
+        <div class="source-card-top">
+          <button class="source-check" data-source-toggle="sixEnabled" title="Toggle SIX">✓</button>
+          <span class="source-title">SIX</span>
+        </div>
+        <div class="source-desc">Direct sync<br />Schedule, announcements<br />Academic calendar feed</div>
+        <button class="btn-outline-sm" data-open-platform="https://six.itb.ac.id/app/mahasiswa/kelas/jadwal/mahasiswa">Open SIX ↗</button>
+      </div>
+
+      <!-- Teams -->
+      <div class="source-card">
+        <div class="source-card-top">
+          <button class="source-check" data-source-toggle="teamsEnabled" title="Toggle Teams">✓</button>
+          <span class="source-title">Teams</span>
+        </div>
+        <div class="source-desc">Screen reader · all courses</div>
+        <button class="btn-navy-sm" data-sync-platform="Teams">Sync courses →</button>
+      </div>
+
+      <!-- Outlook -->
+      <div class="source-card">
+        <div class="source-card-top">
+          <button class="source-check" data-source-toggle="outlookEnabled" title="Toggle Outlook">✓</button>
+          <span class="source-title">Outlook</span>
+        </div>
+        <div class="source-desc">Screen reader · all email<br />No OAuth</div>
+        <button class="btn-outline-sm" data-open-platform="https://outlook.cloud.microsoft/mail/">Open Outlook ↗</button>
+      </div>
+
+      <!-- Classroom -->
+      <div class="source-card">
+        <div class="source-card-top">
+          <button class="source-check" data-source-toggle="classroomEnabled" title="Toggle Classroom">✓</button>
+          <span class="source-title">Classroom</span>
+        </div>
+        <div class="source-desc">Screen reader · all courses<br />No Google sign-in / OAuth</div>
+        <button class="btn-navy-sm" data-sync-platform="Google Classroom">Sync courses →</button>
+      </div>
+
+      <div class="sidebar-footer-actions">
+        <button class="btn-white-full" id="sidebarSyncAllBtn">Sync all</button>
+        <button class="btn-white-full" id="sidebarDeleteAllBtn">Delete all saved data</button>
+        <button class="btn-white-full" id="importJsonTriggerBtn" style="font-size:10.5px;">Import JSON backup</button>
+        <input type="file" id="jsonFileInput" accept=".json" hidden />
+        <div class="sidebar-footnote">SIX academic feed: /KalenderPendidikan-ics</div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-area">
+      <!-- WELCOME HEADER -->
+      <div class="welcome-row">
+        <div>
+          <h1 class="welcome-title">Welcome back, i’m stacking it</h1>
+          <div class="welcome-sub" id="welcomeSubtitle">Loading today’s schedule...</div>
+        </div>
+        <div class="sync-cluster">
+          <span class="sync-meta" id="lastSyncedLabel">Synced just now</span>
+          <button class="btn-sync-now" id="topSyncNowBtn">Sync now</button>
+        </div>
+      </div>
+
+      <!-- TOP GRID: TASKS + ANNOUNCEMENTS -->
+      <section class="grid-top">
+        <!-- TASKS CARD -->
+        <div class="card">
+          <div class="section-header-row">
+            <h2 class="section-title">Tasks</h2>
+            <span class="section-caption">Local completion · ↗ Original post</span>
+          </div>
+
+          <div class="tab-row">
+            <button class="pill-tab active" data-task-tab="active" id="tabActiveBtn">Active · 0</button>
+            <button class="pill-tab" data-task-tab="finished" id="tabFinishedBtn">Finished</button>
+            <button class="pill-tab" data-task-tab="pastdue" id="tabPastDueBtn">Past due</button>
+          </div>
+
+          <div class="filter-bar">
+            <div class="filter-left">
+              <select class="select-pill" id="courseFilterSelect" aria-label="Filter by course">
+                <option value="ALL">All courses ▾</option>
+              </select>
+              <select class="select-pill" id="platformFilterSelect" aria-label="Filter by platform">
+                <option value="ALL">All platforms ▾</option>
+                <option value="Edunex">Edunex</option>
+                <option value="SIX">SIX</option>
+                <option value="Teams">Teams</option>
+                <option value="Outlook">Outlook</option>
+                <option value="Google Classroom">Classroom</option>
+                <option value="Manual">Manual / Edit</option>
+              </select>
+            </div>
+            <select class="select-pill" id="sortSelect" aria-label="Sort tasks">
+              <option value="priority">Sort: effort + deadline ▾</option>
+              <option value="deadline">Sort: earliest deadline ▾</option>
+              <option value="effort">Sort: largest task first ▾</option>
+            </select>
+          </div>
+
+          <div class="task-list" id="taskListContainer"></div>
+        </div>
+
+        <!-- ANNOUNCEMENTS CARD (Matched size to Tasks card) -->
+        <div class="card">
+          <div class="section-header-row" style="margin-bottom: 4px;">
+            <h2 class="section-title">Announcements</h2>
+            <span class="section-caption" id="annCountLabel">0 updates</span>
+          </div>
+          <div class="ann-subtitle">All your announcements.</div>
+
+          <div class="ann-list" id="announcementListContainer"></div>
+
+          <div class="ann-actions-footer">
+            <div class="ann-actions-label">Scan missed a post? Paste text from any app.</div>
+            <div class="btn-pair">
+              <button class="btn-outline-md" id="openExtractModalBtn">Extract deadlines</button>
+              <button class="btn-outline-md" id="openAddDeadlineModalBtn">Add your deadline</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MIDDLE GRID: CALENDAR + ASK GANESMART -->
+      <section class="grid-mid">
+        <!-- CALENDAR CARD -->
+        <div class="card">
+          <div class="section-header-row">
+            <h2 class="section-title">Calendar</h2>
+            <div class="cal-header-actions">
+              <button class="btn-outline-md" id="openCoursesModalBtn">Add / remove matkul</button>
+              <button class="btn-outline-md" id="exportIcsBtn">Export .ics</button>
+            </div>
+          </div>
+
+          <div class="cal-split">
+            <!-- Mini Month Calendar -->
+            <div>
+              <div class="month-nav">
+                <span class="month-label" id="calendarMonthLabel">Month Year</span>
+                <div class="month-arrows">
+                  <button class="arrow-btn" id="prevMonthBtn" aria-label="Previous month">‹</button>
+                  <button class="arrow-btn" id="nextMonthBtn" aria-label="Next month">›</button>
+                </div>
+              </div>
+              <div class="cal-grid" id="calendarGrid"></div>
+              <div class="cal-today-label" id="calendarSelectedLabel">Today</div>
+              <div class="cal-academic-note" id="calendarAcademicNote">Academic calendar · Synced with SIX / ICS</div>
+            </div>
+
+            <!-- This Week View -->
+            <div>
+              <div class="week-title" id="thisWeekHeading">This week</div>
+              <div id="thisWeekList"></div>
+              <div class="cal-footer-link">
+                <a href="https://six.itb.ac.id/app/mahasiswa/kelas/jadwal/mahasiswa" target="_blank" rel="noopener noreferrer">Open SIX ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ASK GANESMART CARD -->
+        <div class="card-navy">
+          <div>
+            <h2 class="ask-title">Ask Ganesmart</h2>
+            <p class="ask-desc">Ask about your deadlines, tasks, etc. It will never change your data</p>
+            <div class="ask-chat-log" id="askChatLog"></div>
+          </div>
+
+          <form class="ask-form" id="askForm">
+            <div class="ask-input-wrap">
+              <input
+                type="text"
+                class="ask-input"
+                id="askInput"
+                placeholder="Ask about deadlines or tasks..."
+                autocomplete="off"
+              />
+              <button type="submit" class="ask-send-btn">Ask</button>
+            </div>
+            <div class="ask-sources">
+              Sources:
+              <a href="https://edunex.itb.ac.id/" target="_blank" rel="noopener noreferrer">Edunex ↗</a> ·
+              <a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer">Classroom ↗</a> ·
+              <a href="https://assignments.edu.cloud.microsoft/" target="_blank" rel="noopener noreferrer">Teams ↗</a>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- BOTTOM BANNER: YOUR NEXT CLASS -->
+      <section class="next-class-card" id="nextClassBanner">
+        <div>
+          <div class="next-class-label">Your next class</div>
+          <div class="next-class-name" id="nextClassTitle">Checking upcoming schedule...</div>
+          <div class="next-class-links" id="nextClassLinks"></div>
+        </div>
+        <button class="btn-view-files" id="viewNextClassFilesBtn">View files ↗</button>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL 1: EXTRACT DEADLINES (PASTE TEXT -> EPHEMERAL PARSE) -->
+  <div class="modal-backdrop" id="extractModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Extract deadlines from pasted text</h3>
+        <button class="modal-close" data-close-modal="extractModal">✕</button>
+      </div>
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
+        Paste an announcement from Teams, Outlook, Classroom, or WhatsApp. Raw text is discarded immediately after extracting course code, title, and due date.
+      </p>
+      <div class="form-field">
+        <label for="pastePlatformSelect">Source platform</label>
+        <select id="pastePlatformSelect">
+          <option value="Teams">Teams</option>
+          <option value="Outlook">Outlook</option>
+          <option value="Google Classroom">Google Classroom</option>
+          <option value="Edunex">Edunex</option>
+          <option value="SIX">SIX</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="pasteRawTextarea">Announcement text</label>
+        <textarea id="pasteRawTextarea" rows="4" placeholder="e.g., [IF1210] Tugas Praktikum 3 deadline 2026-12-03 23:59 dikumpulkan di Edunex"></textarea>
+      </div>
+      <div class="btn-pair">
+        <button class="btn-outline-md" data-close-modal="extractModal">Cancel</button>
+        <button class="btn-navy-sm" style="padding:8px; font-size:12px;" id="runExtractBtn">Extract &amp; discard text</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ADD YOUR DEADLINE -->
+  <div class="modal-backdrop" id="addDeadlineModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Add your deadline</h3>
+        <button class="modal-close" data-close-modal="addDeadlineModal">✕</button>
+      </div>
+      <form id="manualDeadlineForm">
+        <div class="form-field">
+          <label for="manualTitleInput">Task or deadline title</label>
+          <input type="text" id="manualTitleInput" required placeholder="e.g., Problem set 05" />
+        </div>
+        <div class="form-field">
+          <label for="manualCourseInput">Course code &amp; name</label>
+          <input type="text" id="manualCourseInput" required placeholder="e.g., IF1210 Dasar Pemrograman" />
+        </div>
+        <div class="form-field">
+          <label for="manualDueInput">Due date &amp; time</label>
+          <input type="datetime-local" id="manualDueInput" required />
+        </div>
+        <div class="form-field">
+          <label for="manualEffortSelect">Estimated effort (for priority ranking)</label>
+          <select id="manualEffortSelect">
+            <option value="Large">Large · ~3 h</option>
+            <option value="Medium" selected>Medium · ~2 h</option>
+            <option value="Small">Small · ~30 min</option>
+          </select>
+        </div>
+        <div class="btn-pair">
+          <button type="button" class="btn-outline-md" data-close-modal="addDeadlineModal">Cancel</button>
+          <button type="submit" class="btn-navy-sm" style="padding:8px; font-size:12px;">Save to dashboard</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: ADD / REMOVE MATKUL (Syncs directly with Calendar & Week Recap) -->
+  <div class="modal-backdrop" id="coursesModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Add / remove matkul (Calendar &amp; Week Recap)</h3>
+        <button class="modal-close" data-close-modal="coursesModal">✕</button>
+      </div>
+      <p style="font-size:11.5px; color:var(--text-muted); margin-bottom:10px;">
+        Adding or removing a course immediately updates your monthly calendar dots, weekly class schedule, and next-class banner.
+      </p>
+      <form id="addCourseForm" style="display:grid; grid-template-columns: 82px 1fr 68px 86px 76px auto; gap:5px; margin-bottom:14px;">
+        <input type="text" id="newCourseCode" placeholder="IF1210" required style="border:1px solid var(--border-soft); border-radius:7px; padding:7px 6px; font-size:11.5px;" />
+        <input type="text" id="newCourseName" placeholder="Course name" required style="border:1px solid var(--border-soft); border-radius:7px; padding:7px 6px; font-size:11.5px;" />
+        <input type="text" id="newCourseClass" placeholder="K-01" style="border:1px solid var(--border-soft); border-radius:7px; padding:7px 6px; font-size:11.5px;" />
+        <select id="newCourseDay" aria-label="Class day" style="border:1px solid var(--border-soft); border-radius:7px; padding:7px 4px; font-size:11.5px;">
+          <option value="0">Mon</option>
+          <option value="1">Tue</option>
+          <option value="2">Wed</option>
+          <option value="3">Thu</option>
+          <option value="4">Fri</option>
+        </select>
+        <input type="time" id="newCourseTime" value="11:00" required style="border:1px solid var(--border-soft); border-radius:7px; padding:7px 4px; font-size:11.5px;" />
+        <button type="submit" class="btn-navy-sm" style="margin-top:0; padding:7px 10px;">Add</button>
+      </form>
+      <div id="courseModalList"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: SOURCES & PRIVACY COMMITMENT -->
+  <div class="modal-backdrop" id="privacyModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Sources &amp; privacy commitment</h3>
+        <button class="modal-close" data-close-modal="privacyModal">✕</button>
+      </div>
+      <div class="privacy-list">
+        <p><strong>The concept:</strong> a Chrome extension reads the Edunex, SIX, Teams, Outlook, and Classroom pages you already open while logged in. It never asks for your password.</p>
+        <p><strong>What it pulls:</strong> only course name, assignment or announcement title, due date, posted date, and a link back to the original page.</p>
+        <p><strong>What it never touches:</strong> your password or login session, grades, transcripts, student ID details, files you submit, or private messages.</p>
+        <p><strong>What it keeps:</strong> just those deadline items, stored on your own device by default. When Gemini reads an announcement to find the date, only that announcement's text is sent, and it isn't stored afterwards.</p>
+        <p><strong>Your control:</strong> choose which platforms to connect in the left sidebar, inspect every saved item, or delete everything with one click.</p>
+      </div>
+      <div style="margin-top:16px;" class="btn-pair">
+        <button class="btn-outline-md" id="privacyExportJsonBtn">Download JSON snapshot</button>
+        <button class="btn-navy-sm" style="padding:8px; font-size:12px;" id="privacyDeleteAllBtn">Delete all saved data</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastEl"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEYS = {
+        ITEMS: "ganesmart_items_v1",
+        COURSES: "ganesmart_courses_v1",
+        SETTINGS: "ganesmart_settings_v1"
+      };
+
+      const SOURCE_EXT = "GANESMART_EXTENSION";
+      const SOURCE_WEB = "GANESMART_WEB";
+
+      function toLocalDateStr(d) {
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const dd = String(d.getDate()).padStart(2, "0");
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      function addDays(baseDate, offsetDays) {
+        const d = new Date(baseDate);
+        d.setDate(d.getDate() + offsetDays);
+        return d;
+      }
+
+      function getCurrentWeekMonday(baseDate = new Date()) {
+        const d = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
+        const dow = (d.getDay() + 6) % 7;
+        d.setDate(d.getDate() - dow);
+        return d;
+      }
+
+      const TODAY = new Date();
+      const TODAY_STR = toLocalDateStr(TODAY);
+      const WEEK_MON = getCurrentWeekMonday(TODAY);
+
+      const DEFAULT_SETTINGS = {
+        edunexEnabled: true,
+        sixEnabled: true,
+        teamsEnabled: true,
+        classroomEnabled: true,
+        outlookEnabled: true
+      };
+
+      const DEFAULT_COURSES = [
+        { code: "IF1210", name: "Dasar Pemrograman", class_name: "K-01", dayOffset: 0, timeStr: "09:00", is_enrolled: true, is_from_six: true },
+        { code: "FI1101", name: "Fisika Dasar I", class_name: "K-04", dayOffset: 0, timeStr: "17:00", is_enrolled: true, is_from_six: true },
+        { code: "MA1101", name: "Matematika I", class_name: "K-03", dayOffset: 1, timeStr: "10:00", is_enrolled: true, is_from_six: true },
+        { code: "WI1102", name: "Berpikir Komputasional", class_name: "K-02", dayOffset: 3, timeStr: "13:00", is_enrolled: true, is_from_six: true }
+      ];
+
+      function buildScheduleItemsForCourse(course, baseMonday = WEEK_MON) {
+        const dayOffset = Number.isFinite(Number(course.dayOffset)) ? Number(course.dayOffset) : 0;
+        const timeStr = course.timeStr || "10:00";
+        const scheduleItems = [];
+
+        // Populate 4 weeks around the active week so month & week recap reflect the matkul cleanly
+        for (let weekIdx = -1; weekIdx <= 2; weekIdx++) {
+          const targetDate = addDays(baseMonday, weekIdx * 7 + dayOffset);
+          const dateStr = toLocalDateStr(targetDate);
+          scheduleItems.push({
+            id: `sched-${course.code}-${dateStr}`,
+            courseCode: course.code,
+            courseName: course.name,
+            className: course.class_name || "",
+            type: "SCHEDULE",
+            pipeline: "SIX Portal / ICS",
+            sourcePlatform: "SIX",
+            title: `${timeStr} ${course.code} ${course.name} · SIX`,
+            dueDate: `${dateStr}T${timeStr}`,
+            postedDate: `${toLocalDateStr(baseMonday)}T07:00`,
+            urgencyScore: 40,
+            mergedCount: 1,
+            isCompleted: false,
+            sourceUrl: "https://six.itb.ac.id/app/mahasiswa/kelas/jadwal/mahasiswa"
+          });
+        }
+        return scheduleItems;
+      }
+
+      function buildDynamicSeedItems() {
+        const monStr = toLocalDateStr(WEEK_MON);
+        const tueStr = toLocalDateStr(addDays(WEEK_MON, 1));
+        const wedStr = toLocalDateStr(addDays(WEEK_MON, 2));
+        const friStr = toLocalDateStr(addDays(WEEK_MON, 4));
+
+        const tasks = [
+          {
+            id: "task-01",
+            courseCode: "IF1210",
+            courseName: "Dasar Pemrograman",
+            className: "K-01",
+            type: "ASSIGNMENT",
+            pipeline: "Notification Bell",
+            sourcePlatform: "Edunex",
+            secondaryPlatform: "Teams",
+            title: "Problem set 04",
+            dueDate: `${tueStr}T23:59`,
+            postedDate: `${monStr}T09:00`,
+            effortLabel: "Large",
+            effortMinutes: 180,
+            urgencyScore: 92,
+            mergedCount: 2,
+            isCompleted: false,
+            sourceUrl: "https://edunex.itb.ac.id/"
+          },
+          {
+            id: "task-02",
+            courseCode: "FI1101",
+            courseName: "Fisika Dasar I",
+            className: "K-04",
+            type: "ASSIGNMENT",
+            pipeline: "Classroom Assigned",
+            sourcePlatform: "Google Classroom",
+            title: "Lab report — Modul 4",
+            dueDate: `${wedStr}T18:00`,
+            postedDate: `${monStr}T10:20`,
+            effortLabel: "Medium",
+            effortMinutes: 120,
+            urgencyScore: 81,
+            mergedCount: 1,
+            isCompleted: false,
+            sourceUrl: "https://classroom.google.com/"
+          },
+          {
+            id: "task-03",
+            courseCode: "WI1102",
+            courseName: "Berpikir Komputasional",
+            className: "K-02",
+            type: "ASSIGNMENT",
+            pipeline: "Teams Assignments",
+            sourcePlatform: "Teams",
+            title: "Reading reflection",
+            dueDate: `${friStr}T20:00`,
+            postedDate: `${monStr}T11:15`,
+            effortLabel: "Small",
+            effortMinutes: 30,
+            urgencyScore: 68,
+            mergedCount: 1,
+            isCompleted: false,
+            sourceUrl: "https://assignments.edu.cloud.microsoft/"
+          }
+        ];
+
+        const schedules = DEFAULT_COURSES.flatMap((c) => buildScheduleItemsForCourse(c, WEEK_MON));
+        return [...tasks, ...schedules];
+      }
+
+      const SEED_ANNOUNCEMENTS = [
+        {
+          id: "ann-1",
+          tag: "DEADLINE MOVED · Classroom ↗",
+          title: "Lab report — Modul 4",
+          body: "Due date moved earlier to Wednesday, 18:00.",
+          sourcePlatform: "Google Classroom",
+          sourceUrl: "https://classroom.google.com/",
+          linkedTaskId: "task-02",
+          highlighted: false
+        },
+        {
+          id: "ann-2",
+          tag: "OLDER POST EDITED · Edunex ↗",
+          title: "Problem set 04 clarification",
+          body: "Dosen added guidance to the original post (2 updates merged).",
+          sourcePlatform: "Edunex",
+          sourceUrl: "https://edunex.itb.ac.id/",
+          linkedTaskId: "task-01",
+          highlighted: false
+        },
+        {
+          id: "ann-3",
+          tag: "ONLY ON TEAMS ↗",
+          title: "Kuliah pengganti & room change",
+          body: "Moved to GKU Timur; posted only in Microsoft Teams.",
+          sourcePlatform: "Teams",
+          sourceUrl: "https://teams.cloud.microsoft/",
+          linkedTaskId: "task-03",
+          highlighted: true
+        }
+      ];
+
+      const state = {
+        extensionConnected: false,
+        usingSampleData: true,
+        items: [],
+        courses: [],
+        announcements: [...SEED_ANNOUNCEMENTS],
+        settings: { ...DEFAULT_SETTINGS },
+        activeTaskTab: "active",
+        courseFilter: "ALL",
+        platformFilter: "ALL",
+        sortBy: "priority",
+        viewYear: TODAY.getFullYear(),
+        viewMonth: TODAY.getMonth(),
+        selectedDateStr: TODAY_STR,
+        nextClassUrl: "https://edunex.itb.ac.id/"
+      };
+
+      function showToast(msg) {
+        const el = document.getElementById("toastEl");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function escapeHtml(str = "") {
+        return String(str)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      }
+
+      function loadLocalFallback() {
+        const savedItems = localStorage.getItem(STORAGE_KEYS.ITEMS);
+        const savedCourses = localStorage.getItem(STORAGE_KEYS.COURSES);
+        const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+
+        state.settings = savedSettings
+          ? { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) }
+          : { ...DEFAULT_SETTINGS };
+
+        state.courses = savedCourses ? JSON.parse(savedCourses) : [...DEFAULT_COURSES];
+
+        if (savedItems) {
+          state.items = JSON.parse(savedItems);
+          state.usingSampleData = false;
+        } else {
+          state.items = buildDynamicSeedItems();
+          state.usingSampleData = true;
+        }
+      }
+
+      function saveLocalFallback() {
+        localStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(state.items));
+        localStorage.setItem(STORAGE_KEYS.COURSES, JSON.stringify(state.courses));
+        localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(state.settings));
+      }
+
+      function sendToExtension(action, payload = {}) {
+        if (!state.extensionConnected) return;
+        window.postMessage(
+          {
+            source: SOURCE_WEB,
+            requestId: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            action,
+            payload
+          },
+          window.location.origin
+        );
+      }
+
+      window.addEventListener("message", (event) => {
+        if (event.source !== window || !event.data || event.data.source !== SOURCE_EXT) return;
+
+        if (event.data.type === "STATE_UPDATE") {
+          state.extensionConnected = true;
+          document.getElementById("extensionStatusDot").classList.add("live");
+          document.getElementById("extensionStatusText").textContent = "Extension linked";
+
+          const extPayload = event.data.payload || {};
+          if (extPayload.settings) {
+            state.settings = { ...DEFAULT_SETTINGS, ...extPayload.settings };
+          }
+          if (Array.isArray(extPayload.courses) && extPayload.courses.length > 0) {
+            state.courses = extPayload.courses;
+          }
+          if (Array.isArray(extPayload.items) && extPayload.items.length > 0) {
+            state.items = extPayload.items.map((item) => ({
+              ...item,
+              effortLabel: item.effortLabel || (item.type === "EXAM" ? "Large" : "Medium"),
+              effortMinutes: item.effortMinutes || (item.type === "EXAM" ? 180 : 120)
+            }));
+            state.usingSampleData = false;
+            document.getElementById("lastSyncedLabel").textContent = "Synced just now";
+          }
+          renderAll();
+        }
+      });
+
+      function isSourceEnabled(platform) {
+        if (platform === "Edunex") return state.settings.edunexEnabled !== false;
+        if (platform === "SIX") return state.settings.sixEnabled !== false;
+        if (platform === "Teams") return state.settings.teamsEnabled !== false;
+        if (platform === "Outlook") return state.settings.outlookEnabled !== false;
+        if (platform === "Google Classroom") return state.settings.classroomEnabled !== false;
+        return true;
+      }
+
+      function inferEffort(item) {
+        if (item.effortLabel && item.effortMinutes) {
+          const hrs = item.effortMinutes >= 60
+            ? `~${Math.round(item.effortMinutes / 60)} h`
+            : `~${item.effortMinutes} min`;
+          return { label: item.effortLabel, duration: hrs, minutes: item.effortMinutes };
+        }
+        const titleLower = (item.title || "").toLowerCase();
+        if (item.type === "EXAM" || /project|problem set|laporan besar|uts|uas/i.test(titleLower)) {
+          return { label: "Large", duration: "~3 h", minutes: 180 };
+        }
+        if (/reflection|kuis|quiz|absen|survey/i.test(titleLower)) {
+          return { label: "Small", duration: "~30 min", minutes: 30 };
+        }
+        return { label: "Medium", duration: "~2 h", minutes: 120 };
+      }
+
+      function computeCombinedPriority(item) {
+        const effort = inferEffort(item);
+        const effortBoost = effort.minutes >= 180 ? 25 : effort.minutes >= 120 ? 15 : 5;
+        const baseUrgency = Number(item.urgencyScore) || 50;
+        const dueMs = item.dueDate ? Date.parse(item.dueDate) : Number.MAX_SAFE_INTEGER;
+        return {
+          score: baseUrgency + effortBoost,
+          dueMs,
+          effortMinutes: effort.minutes
+        };
+      }
+
+      function formatTaskDue(iso) {
+        if (!iso) return "No due date";
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return iso;
+        const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        const hh = String(d.getHours()).padStart(2, "0");
+        const mm = String(d.getMinutes()).padStart(2, "0");
+        return `${days[d.getDay()]} ${d.getDate()} ${months[d.getMonth()]} · ${hh}:${mm}`;
+      }
+
+      function formatFullTodayHeader() {
+        const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        const months = [
+          "January", "February", "March", "April", "May", "June",
+          "July", "August", "September", "October", "November", "December"
+        ];
+        const now = new Date();
+        return `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+      }
+
+      function openItemSource(item) {
+        if (state.extensionConnected && (item.sourcePlatform === "Teams" || item.sourcePlatform === "Outlook")) {
+          sendToExtension("OPEN_SOURCE", { item });
+          return;
+        }
+        if (item.sourceUrl) {
+          window.open(item.sourceUrl, "_blank", "noopener,noreferrer");
+        } else {
+          showToast("Local manual item — no external URL attached.");
+        }
+      }
+
+      function renderSidebarToggles() {
+        document.querySelectorAll("[data-source-toggle]").forEach((btn) => {
+          const key = btn.dataset.sourceToggle;
+          const on = state.settings[key] !== false;
+          btn.classList.toggle("off", !on);
+        });
+      }
+
+      function renderCourseDropdown() {
+        const select = document.getElementById("courseFilterSelect");
+        const currentVal = state.courseFilter;
+        const courseSet = new Map();
+
+        state.courses.forEach((c) => {
+          courseSet.set(c.code, `${c.code} · ${c.name}`);
+        });
+        state.items.forEach((item) => {
+          if (item.courseCode && !courseSet.has(item.courseCode)) {
+            courseSet.set(item.courseCode, `${item.courseCode} · ${item.courseName || item.courseCode}`);
+          }
+        });
+
+        select.innerHTML = `<option value="ALL">All courses ▾</option>` +
+          Array.from(courseSet.entries())
+            .map(([code, label]) => `<option value="${escapeHtml(code)}">${escapeHtml(label)}</option>`)
+            .join("");
+
+        select.value = courseSet.has(currentVal) ? currentVal : "ALL";
+      }
+
+      function renderTasks() {
+        const nowMs = Date.now();
+
+        const actionableItems = state.items.filter(
+          (i) => i.type !== "SCHEDULE" && isSourceEnabled(i.sourcePlatform)
+        );
+
+        const activeCount = actionableItems.filter((i) => !i.isCompleted).length;
+        document.getElementById("tabActiveBtn").textContent = `Active · ${activeCount}`;
+
+        // Clean subtitle without "Live synced data" or "Sample semester data"
+        document.getElementById("welcomeSubtitle").textContent =
+          `${formatFullTodayHeader()} · ${activeCount} tasks this week`;
+
+        let filtered = actionableItems.filter((item) => {
+          if (state.activeTaskTab === "finished") return Boolean(item.isCompleted);
+          if (state.activeTaskTab === "pastdue") {
+            return !item.isCompleted && item.dueDate && Date.parse(item.dueDate) < nowMs;
+          }
+          return !item.isCompleted;
+        });
+
+        if (state.courseFilter !== "ALL") {
+          filtered = filtered.filter((i) => i.courseCode === state.courseFilter);
+        }
+        if (state.platformFilter !== "ALL") {
+          filtered = filtered.filter(
+            (i) =>
+              i.sourcePlatform === state.platformFilter ||
+              i.secondaryPlatform === state.platformFilter
+          );
+        }
+
+        filtered.sort((a, b) => {
+          const pa = computeCombinedPriority(a);
+          const pb = computeCombinedPriority(b);
+          if (state.sortBy === "deadline") {
+            return pa.dueMs - pb.dueMs;
+          }
+          if (state.sortBy === "effort") {
+            return pb.effortMinutes - pa.effortMinutes || pa.dueMs - pb.dueMs;
+          }
+          return pb.score - pa.score || pa.dueMs - pb.dueMs;
+        });
+
+        const container = document.getElementById("taskListContainer");
+        if (filtered.length === 0) {
+          container.innerHTML = `<div style="padding:20px 4px; font-size:12.5px; color:var(--text-muted);">No tasks in this view. Try switching tabs or syncing an open platform tab.</div>`;
+          return;
+        }
+
+        container.innerHTML = filtered
+          .map((item, idx) => {
+            const num = String(idx + 1).padStart(2, "0");
+            const effort = inferEffort(item);
+            const platformDisplay =
+              item.sourcePlatform === "Google Classroom" ? "Classroom" : item.sourcePlatform;
+            const secondBadge = item.secondaryPlatform ? ` · ${item.secondaryPlatform} ↗` : " ↗";
+            const mergedNote = (item.mergedCount || 1) > 1 ? ` · ${item.mergedCount} updates merged` : "";
+
+            return `
+              <div class="task-row" id="task-row-${escapeHtml(item.id)}">
+                <span class="task-index">${num}</span>
+                <input
+                  type="checkbox"
+                  class="task-checkbox"
+                  data-toggle-task="${escapeHtml(item.id)}"
+                  ${item.isCompleted ? "checked" : ""}
+                  aria-label="Mark ${escapeHtml(item.title)} as done"
+                />
+                <div>
+                  <div class="task-main-title ${item.isCompleted ? "completed" : ""}">
+                    ${escapeHtml(item.title)}
+                  </div>
+                  <div class="task-sub-meta">
+                    ${escapeHtml(item.courseName || item.courseCode)} ·
+                    <a href="${escapeHtml(item.sourceUrl || "#")}" data-open-item="${escapeHtml(item.id)}">
+                      ${escapeHtml(platformDisplay)}${secondBadge}
+                    </a>${escapeHtml(mergedNote)}
+                  </div>
+                </div>
+                <div class="task-right">
+                  <div class="task-due">${escapeHtml(formatTaskDue(item.dueDate))}</div>
+                  <div class="task-effort">${escapeHtml(effort.label)} · ${escapeHtml(effort.duration)}</div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        container.querySelectorAll("[data-toggle-task]").forEach((cb) => {
+          cb.addEventListener("change", () => {
+            const id = cb.dataset.toggleTask;
+            state.items = state.items.map((it) =>
+              it.id === id ? { ...it, isCompleted: !it.isCompleted } : it
+            );
+            state.usingSampleData = false;
+            saveLocalFallback();
+            sendToExtension("TOGGLE_COMPLETE", { id });
+            renderTasks();
+            showToast("Updated task completion locally.");
+          });
+        });
+
+        container.querySelectorAll("[data-open-item]").forEach((link) => {
+          link.addEventListener("click", (e) => {
+            e.preventDefault();
+            const found = state.items.find((it) => it.id === link.dataset.openItem);
+            if (found) openItemSource(found);
+          });
+        });
+      }
+
+      function renderAnnouncements() {
+        const container = document.getElementById("announcementListContainer");
+
+        const derivedFromItems = state.items
+          .filter(
+            (it) =>
+              isSourceEnabled(it.sourcePlatform) &&
+              (it.type === "IMPORTANT_MAIL" || (it.mergedCount || 1) > 1)
+          )
+          .map((it) => {
+            const isMail = it.type === "IMPORTANT_MAIL";
+            return {
+              id: `derived-${it.id}`,
+              tag: isMail
+                ? `IMPORTANT MAIL · ${it.sourcePlatform} ↗`
+                : `UPDATED POST (${it.mergedCount}×) · ${it.sourcePlatform} ↗`,
+              title: it.title,
+              body: it.dueDate
+                ? `${it.courseName || it.courseCode} · Due ${formatTaskDue(it.dueDate)}`
+                : `${it.courseName || it.courseCode} · Click to open original post`,
+              sourcePlatform: it.sourcePlatform,
+              sourceUrl: it.sourceUrl,
+              linkedTaskId: it.id,
+              highlighted: it.sourcePlatform === "Teams" || isMail,
+              rawItem: it
+            };
+          });
+
+        const baseAnns = state.announcements.filter((a) => isSourceEnabled(a.sourcePlatform));
+        const combined = derivedFromItems.length > 0 ? [...derivedFromItems, ...baseAnns] : baseAnns;
+
+        document.getElementById("annCountLabel").textContent = `${combined.length} updates`;
+
+        if (combined.length === 0) {
+          container.innerHTML = `<div style="padding:14px 4px; font-size:12px; color:var(--text-muted);">No announcements right now. Paste any announcement below to extract deadlines.</div>`;
+          return;
+        }
+
+        container.innerHTML = combined
+          .map(
+            (ann, idx) => `
+            <div class="ann-item ${ann.highlighted ? "highlighted" : ""}" data-ann-idx="${idx}">
+              <div class="ann-tag">
+                <span>${escapeHtml(ann.tag)}</span>
+              </div>
+              <div class="ann-title">${escapeHtml(ann.title)}</div>
+              <div class="ann-body">${escapeHtml(ann.body)}</div>
+            </div>
+          `
+          )
+          .join("");
+
+        container.querySelectorAll("[data-ann-idx]").forEach((card) => {
+          card.addEventListener("click", () => {
+            const ann = combined[Number(card.dataset.annIdx)];
+            if (!ann) return;
+
+            if (ann.linkedTaskId) {
+              const rowEl = document.getElementById(`task-row-${ann.linkedTaskId}`);
+              if (rowEl) {
+                rowEl.scrollIntoView({ behavior: "smooth", block: "center" });
+                rowEl.classList.add("flash-highlight");
+                setTimeout(() => rowEl.classList.remove("flash-highlight"), 1400);
+              }
+            }
+
+            if (ann.rawItem) {
+              openItemSource(ann.rawItem);
+            } else if (ann.sourceUrl) {
+              window.open(ann.sourceUrl, "_blank", "noopener,noreferrer");
+            }
+          });
+        });
+      }
+
+      function renderCalendarAndWeek() {
+        const monthNames = [
+          "January", "February", "March", "April", "May", "June",
+          "July", "August", "September", "October", "November", "December"
+        ];
+        document.getElementById("calendarMonthLabel").textContent =
+          `${monthNames[state.viewMonth]} ${state.viewYear}`;
+
+        const firstDay = new Date(state.viewYear, state.viewMonth, 1);
+        const startOffset = (firstDay.getDay() + 6) % 7;
+        const daysInMonth = new Date(state.viewYear, state.viewMonth + 1, 0).getDate();
+
+        const selectedObj = new Date(`${state.selectedDateStr}T00:00:00`);
+        const selDow = (selectedObj.getDay() + 6) % 7;
+        const weekMonday = new Date(selectedObj);
+        weekMonday.setDate(selectedObj.getDate() - selDow);
+        const weekFriday = new Date(weekMonday);
+        weekFriday.setDate(weekMonday.getDate() + 4);
+
+        const weekDateStrings = new Set();
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(weekMonday);
+          d.setDate(weekMonday.getDate() + i);
+          weekDateStrings.add(toLocalDateStr(d));
+        }
+
+        const enrolledCodes = new Set(state.courses.map((c) => c.code.toUpperCase()));
+
+        const eventDates = new Set(
+          state.items
+            .filter((it) => {
+              if (!it.dueDate || !isSourceEnabled(it.sourcePlatform) || it.isCompleted) return false;
+              if (it.type === "SCHEDULE" && it.courseCode && it.courseCode !== "GEN") {
+                return enrolledCodes.has(it.courseCode.toUpperCase());
+              }
+              return true;
+            })
+            .map((it) => it.dueDate.slice(0, 10))
+        );
+
+        const grid = document.getElementById("calendarGrid");
+        const dows = ["M", "T", "W", "T", "F", "S", "S"];
+        let html = dows.map((d) => `<div class="cal-dow">${d}</div>`).join("");
+
+        for (let i = 0; i < startOffset; i++) {
+          html += `<div class="cal-day muted"></div>`;
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const isoDate = `${state.viewYear}-${String(state.viewMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+          const isSelected = isoDate === state.selectedDateStr;
+          const inWeek = weekDateStrings.has(isoDate);
+          const hasEvent = eventDates.has(isoDate);
+
+          html += `
+            <div class="cal-day ${inWeek ? "in-week" : ""} ${isSelected ? "selected-day" : ""}" data-cal-date="${isoDate}">
+              <span>${day}</span>
+              ${hasEvent ? `<span class="cal-dot"></span>` : ""}
+            </div>
+          `;
+        }
+
+        const totalCells = startOffset + daysInMonth;
+        const remainder = totalCells % 7 === 0 ? 0 : 7 - (totalCells % 7);
+        for (let nextDay = 1; nextDay <= remainder; nextDay++) {
+          html += `<div class="cal-day muted">${nextDay}</div>`;
+        }
+
+        grid.innerHTML = html;
+
+        grid.querySelectorAll("[data-cal-date]").forEach((cell) => {
+          cell.addEventListener("click", () => {
+            state.selectedDateStr = cell.dataset.calDate;
+            renderCalendarAndWeek();
+          });
+        });
+
+        const selDayNum = selectedObj.getDate();
+        const selMonthName = monthNames[selectedObj.getMonth()];
+        const todayTag = state.selectedDateStr === TODAY_STR ? " · Today" : "";
+        document.getElementById("calendarSelectedLabel").textContent =
+          `${selDayNum} ${selMonthName} ${selectedObj.getFullYear()}${todayTag}`;
+
+        const monMonthShort = monthNames[weekMonday.getMonth()].slice(0, 3);
+        const friMonthShort = monthNames[weekFriday.getMonth()].slice(0, 3);
+        const rangeLabel =
+          monMonthShort === friMonthShort
+            ? `${weekMonday.getDate()}–${weekFriday.getDate()} ${monthNames[weekMonday.getMonth()]}`
+            : `${weekMonday.getDate()} ${monMonthShort} – ${weekFriday.getDate()} ${friMonthShort}`;
+        document.getElementById("thisWeekHeading").textContent = `This week · ${rangeLabel}`;
+
+        const dayLabels = ["MON", "TUE", "WED", "THU", "FRI"];
+        const weekListEl = document.getElementById("thisWeekList");
+        const weekRowsHtml = [];
+
+        for (let offset = 0; offset < 5; offset++) {
+          const d = new Date(weekMonday);
+          d.setDate(weekMonday.getDate() + offset);
+          const iso = toLocalDateStr(d);
+
+          const dayItems = state.items
+            .filter((it) => {
+              if (!it.dueDate || !it.dueDate.startsWith(iso) || !isSourceEnabled(it.sourcePlatform) || it.isCompleted) {
+                return false;
+              }
+              if (it.type === "SCHEDULE" && it.courseCode && it.courseCode !== "GEN") {
+                return enrolledCodes.has(it.courseCode.toUpperCase());
+              }
+              return true;
+            })
+            .sort((a, b) => Date.parse(a.dueDate) - Date.parse(b.dueDate));
+
+          let contentHtml = `<span style="color:var(--text-muted);">No scheduled items</span>`;
+          if (dayItems.length > 0) {
+            const formatted = dayItems.map((it) => {
+              const timePart = it.dueDate.slice(11, 16) || "09:00";
+              const plat = it.sourcePlatform === "Google Classroom" ? "Classroom" : it.sourcePlatform;
+              const label =
+                it.type === "SCHEDULE"
+                  ? it.title
+                  : `${timePart} ${it.title} · ${plat}`;
+              const arrow = it.sourceUrl ? " ↗" : "";
+              return `<a href="${escapeHtml(it.sourceUrl || "#")}" data-week-item="${escapeHtml(it.id)}">${escapeHtml(label)}${arrow}</a>`;
+            });
+            contentHtml =
+              dayItems.every((i) => i.type === "SCHEDULE") && formatted.length > 1
+                ? formatted.join(" / ")
+                : formatted.join("<br />");
+          }
+
+          weekRowsHtml.push(`
+            <div class="week-row">
+              <div class="week-day-tag">${dayLabels[offset]} ${d.getDate()}</div>
+              <div class="week-events">${contentHtml}</div>
+            </div>
+          `);
+        }
+
+        weekListEl.innerHTML = weekRowsHtml.join("");
+        weekListEl.querySelectorAll("[data-week-item]").forEach((el) => {
+          el.addEventListener("click", (e) => {
+            e.preventDefault();
+            const found = state.items.find((it) => it.id === el.dataset.weekItem);
+            if (found) openItemSource(found);
+          });
+        });
+      }
+
+      function renderNextClassBanner() {
+        const nowMs = Date.now();
+        const titleEl = document.getElementById("nextClassTitle");
+        const linksEl = document.getElementById("nextClassLinks");
+        const enrolledCodes = new Set(state.courses.map((c) => c.code.toUpperCase()));
+
+        const upcomingClasses = state.items
+          .filter((it) => {
+            if (
+              it.type !== "SCHEDULE" ||
+              !it.dueDate ||
+              Number.isNaN(Date.parse(it.dueDate)) ||
+              Date.parse(it.dueDate) < nowMs - 30 * 60 * 1000 ||
+              !isSourceEnabled(it.sourcePlatform)
+            ) {
+              return false;
+            }
+            if (it.courseCode && it.courseCode !== "GEN") {
+              return enrolledCodes.has(it.courseCode.toUpperCase());
+            }
+            return true;
+          })
+          .sort((a, b) => Date.parse(a.dueDate) - Date.parse(b.dueDate));
+
+        if (upcomingClasses.length === 0) {
+          titleEl.textContent = "No remaining classes scheduled";
+          linksEl.innerHTML = `
+            <a href="https://six.itb.ac.id/app/mahasiswa/kelas/jadwal/mahasiswa" target="_blank" rel="noopener noreferrer">SIX Jadwal ↗</a> ·
+            <a href="https://edunex.itb.ac.id/" target="_blank" rel="noopener noreferrer">Edunex ↗</a> ·
+            <span>Add a matkul in Calendar to schedule classes</span>
+          `;
+          state.nextClassUrl = "https://six.itb.ac.id/app/mahasiswa/kelas/jadwal/mahasiswa";
+          return;
+        }
+
+        const nextCls = upcomingClasses[0];
+        const cleanTitle = nextCls.title.replace(/^\d{2}:\d{2}\s+/, "").replace(/\s*·\s*SIX$/i, "");
+        const timeStr = formatTaskDue(nextCls.dueDate);
+        const classTag = nextCls.className ? ` · ${nextCls.className}` : "";
+
+        titleEl.textContent = `${cleanTitle} (${timeStr})`;
+        linksEl.innerHTML = `
+          <a href="https://edunex.itb.ac.id/" target="_blank" rel="noopener noreferrer">Edunex ↗</a> ·
+          <a href="https://teams.cloud.microsoft/" target="_blank" rel="noopener noreferrer">Teams ↗</a> ·
+          <a href="${escapeHtml(nextCls.sourceUrl || "https://six.itb.ac.id/app/mahasiswa/kelas/jadwal/mahasiswa")}" target="_blank" rel="noopener noreferrer">SIX Jadwal ↗</a>
+          <span>${escapeHtml(classTag)}</span>
+        `;
+        state.nextClassUrl = nextCls.sourceUrl || "https://edunex.itb.ac.id/";
+      }
+
+      function exportScheduleToIcs() {
+        const exportable = state.items.filter(
+          (i) => i.dueDate && !i.isCompleted && isSourceEnabled(i.sourcePlatform)
+        );
+        if (exportable.length === 0) {
+          showToast("No dated deadlines or classes to export.");
+          return;
+        }
+
+        const formatIcsDate = (iso) => {
+          const clean = iso.replace(/[-:]/g, "");
+          return clean.length >= 13 ? `${clean.slice(0, 13)}00` : `${clean.slice(0, 8)}T090000`;
+        };
+
+        const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+
+        const lines = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Ganesmart ITB//Academic Schedule//EN",
+          "CALSCALE:GREGORIAN"
+        ];
+
+        exportable.forEach((item) => {
+          const dtStart = formatIcsDate(item.dueDate);
+          lines.push(
+            "BEGIN:VEVENT",
+            `UID:${item.id}@ganesmart.itb`,
+            `DTSTAMP:${stamp}`,
+            `DTSTART:${dtStart}`,
+            `DTEND:${dtStart}`,
+            `SUMMARY:[${item.courseCode || "ITB"}] ${item.title}`,
+            `DESCRIPTION:Platform: ${item.sourcePlatform} | Link: ${item.sourceUrl || "Local"}`,
+            "END:VEVENT"
+          );
+        });
+
+        lines.push("END:VCALENDAR");
+        const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "ganesmart-schedule.ics";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast(`Exported ${exportable.length} events to ganesmart-schedule.ics`);
+      }
+
+      function answerLocalQuestion(question) {
+        const q = question.toLowerCase();
+        const activeTasks = state.items.filter(
+          (i) => i.type !== "SCHEDULE" && !i.isCompleted && isSourceEnabled(i.sourcePlatform)
+        );
+
+        if (activeTasks.length === 0) {
+          return "You currently have zero active tasks across your enabled platforms.";
+        }
+
+        if (/most urgent|priority|first|hardest|largest|next task/i.test(q)) {
+          const sorted = [...activeTasks].sort(
+            (a, b) => computeCombinedPriority(b).score - computeCombinedPriority(a).score
+          );
+          const top = sorted[0];
+          const effort = inferEffort(top);
+          return `Top priority is "${top.title}" (${top.courseName}, ${effort.label} ${effort.duration}), due ${formatTaskDue(top.dueDate)} on ${top.sourcePlatform}.`;
+        }
+
+        if (/count|how many|summary|this week|deadline/i.test(q)) {
+          const summary = activeTasks
+            .map((t) => `• ${t.title} (${t.courseName}) — ${formatTaskDue(t.dueDate)}`)
+            .join("\n");
+          return `You have ${activeTasks.length} active task(s):\n${summary}`;
+        }
+
+        const matchedCourse = activeTasks.find(
+          (t) =>
+            q.includes((t.courseCode || "").toLowerCase()) ||
+            q.includes((t.courseName || "").toLowerCase()) ||
+            q.includes((t.title || "").toLowerCase())
+        );
+
+        if (matchedCourse) {
+          return `"${matchedCourse.title}" for ${matchedCourse.courseName} is due ${formatTaskDue(matchedCourse.dueDate)} (${matchedCourse.sourcePlatform}).`;
+        }
+
+        return `You have ${activeTasks.length} active items. Next up is "${activeTasks[0].title}" due ${formatTaskDue(activeTasks[0].dueDate)}.`;
+      }
+
+      const DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+
+      function renderCoursesModalList() {
+        const listEl = document.getElementById("courseModalList");
+        if (state.courses.length === 0) {
+          listEl.innerHTML = `<div style="font-size:12px; color:var(--text-muted); padding:10px 0;">No active courses. Add one above to populate your calendar &amp; week recap.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = state.courses
+          .map((c) => {
+            const dayTag = Number.isFinite(Number(c.dayOffset)) ? ` · ${DAY_NAMES[Number(c.dayOffset)] || "Mon"} ${c.timeStr || ""}` : "";
+            return `
+              <div class="course-pill-row">
+                <div>
+                  <strong>${escapeHtml(c.code)}</strong> · ${escapeHtml(c.name)}
+                  ${c.class_name ? `<span style="color:var(--text-muted);">(${escapeHtml(c.class_name)})</span>` : ""}
+                  <span style="color:var(--text-muted); font-size:11.5px;">${escapeHtml(dayTag)}</span>
+                </div>
+                <button class="btn-outline-sm" style="width:auto; padding:4px 10px;" data-remove-course="${escapeHtml(c.code)}">Remove</button>
+              </div>
+            `;
+          })
+          .join("");
+
+        listEl.querySelectorAll("[data-remove-course]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const code = btn.dataset.removeCourse.toUpperCase();
+            state.courses = state.courses.filter((c) => c.code.toUpperCase() !== code);
+            // Also remove all class schedule entries for this matkul from the calendar & week recap
+            state.items = state.items.filter(
+              (it) => !(it.type === "SCHEDULE" && (it.courseCode || "").toUpperCase() === code)
+            );
+            state.usingSampleData = false;
+            saveLocalFallback();
+            renderCoursesModalList();
+            renderAll();
+            showToast(`Removed ${code} from courses, calendar & week recap.`);
+          });
+        });
+      }
+
+      function renderAll() {
+        renderSidebarToggles();
+        renderCourseDropdown();
+        renderTasks();
+        renderAnnouncements();
+        renderCalendarAndWeek();
+        renderNextClassBanner();
+      }
+
+      // WIRE EVENTS
+      document.getElementById("toggleSidebarBtn").addEventListener("click", () => {
+        const sb = document.getElementById("sidebar");
+        if (window.innerWidth <= 720) {
+          sb.classList.toggle("mobile-open");
+        } else {
+          sb.classList.toggle("collapsed");
+        }
+      });
+
+      document.querySelectorAll("[data-source-toggle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.sourceToggle;
+          state.settings[key] = !(state.settings[key] !== false);
+          saveLocalFallback();
+          sendToExtension("SAVE_SETTINGS", { settings: state.settings });
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll("[data-sync-platform]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const plat = btn.dataset.syncPlatform;
+          if (state.extensionConnected) {
+            sendToExtension("REQUEST_STATE");
+            document.getElementById("lastSyncedLabel").textContent = "Synced just now";
+            showToast(`Synced ${plat} from extension storage.`);
+          } else {
+            document.getElementById("lastSyncedLabel").textContent = "Synced just now";
+            showToast(`${plat} ready — open ${plat} in Chrome & click Scan Open Tab in the extension.`);
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-open-platform]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          window.open(btn.dataset.openPlatform, "_blank", "noopener,noreferrer");
+        });
+      });
+
+      function triggerFullSync() {
+        sendToExtension("REQUEST_STATE");
+        document.getElementById("lastSyncedLabel").textContent = "Synced just now";
+        showToast(
+          state.extensionConnected
+            ? "Synced latest items from Ganesmart extension."
+            : "Dashboard refreshed. Load the Chrome extension to pull live tabs."
+        );
+      }
+
+      document.getElementById("topSyncNowBtn").addEventListener("click", triggerFullSync);
+      document.getElementById("sidebarSyncAllBtn").addEventListener("click", triggerFullSync);
+
+      function handleDeleteAllData() {
+        state.items = [];
+        state.announcements = [];
+        state.usingSampleData = false;
+        saveLocalFallback();
+        sendToExtension("DELETE_ALL_DATA");
+        renderAll();
+        showToast("Deleted all saved deadlines, courses cache & announcements.");
+      }
+
+      document.getElementById("sidebarDeleteAllBtn").addEventListener("click", handleDeleteAllData);
+      document.getElementById("privacyDeleteAllBtn").addEventListener("click", () => {
+        handleDeleteAllData();
+        document.getElementById("privacyModal").classList.remove("open");
+      });
+
+      document.querySelectorAll("[data-task-tab]").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll("[data-task-tab]").forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          state.activeTaskTab = tab.dataset.taskTab;
+          renderTasks();
+        });
+      });
+
+      document.getElementById("courseFilterSelect").addEventListener("change", (e) => {
+        state.courseFilter = e.target.value;
+        renderTasks();
+      });
+
+      document.getElementById("platformFilterSelect").addEventListener("change", (e) => {
+        state.platformFilter = e.target.value;
+        renderTasks();
+      });
+
+      document.getElementById("sortSelect").addEventListener("change", (e) => {
+        state.sortBy = e.target.value;
+        renderTasks();
+      });
+
+      document.getElementById("prevMonthBtn").addEventListener("click", () => {
+        state.viewMonth -= 1;
+        if (state.viewMonth < 0) {
+          state.viewMonth = 11;
+          state.viewYear -= 1;
+        }
+        renderCalendarAndWeek();
+      });
+
+      document.getElementById("nextMonthBtn").addEventListener("click", () => {
+        state.viewMonth += 1;
+        if (state.viewMonth > 11) {
+          state.viewMonth = 0;
+          state.viewYear += 1;
+        }
+        renderCalendarAndWeek();
+      });
+
+      document.getElementById("exportIcsBtn").addEventListener("click", exportScheduleToIcs);
+
+      document.getElementById("openExtractModalBtn").addEventListener("click", () => {
+        document.getElementById("extractModal").classList.add("open");
+      });
+      document.getElementById("openAddDeadlineModalBtn").addEventListener("click", () => {
+        document.getElementById("manualDueInput").value = `${TODAY_STR}T23:59`;
+        document.getElementById("addDeadlineModal").classList.add("open");
+      });
+      document.getElementById("openCoursesModalBtn").addEventListener("click", () => {
+        renderCoursesModalList();
+        document.getElementById("coursesModal").classList.add("open");
+      });
+      document.getElementById("navPrivacyBtn").addEventListener("click", () => {
+        document.getElementById("privacyModal").classList.add("open");
+      });
+
+      document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById(btn.dataset.closeModal).classList.remove("open");
+        });
+      });
+
+      document.getElementById("runExtractBtn").addEventListener("click", () => {
+        const rawEl = document.getElementById("pasteRawTextarea");
+        const platform = document.getElementById("pastePlatformSelect").value;
+        const cleaned = String(rawEl.value || "").replace(/\s+/g, " ").trim();
+
+        rawEl.value = "";
+
+        if (!cleaned) {
+          showToast("Paste text first before extracting.");
+          return;
+        }
+
+        const isoMatch = cleaned.match(/\b(\d{4}-\d{2}-\d{2})(?:[T\s](\d{2}:\d{2}))?\b/);
+        const defaultDue = `${toLocalDateStr(addDays(TODAY, 2))}T23:59`;
+        const dueDate = isoMatch ? `${isoMatch[1]}T${isoMatch[2] || "23:59"}` : defaultDue;
+        const codeMatch = cleaned.match(/\b([A-Z]{2,4}\d{4})\b/);
+        const courseCode = codeMatch ? codeMatch[1].toUpperCase() : "IF1210";
+        const matchedCourse = state.courses.find((c) => c.code === courseCode);
+        const newId = `paste-${Date.now()}`;
+
+        const newItem = {
+          id: newId,
+          courseCode,
+          courseName: matchedCourse ? matchedCourse.name : courseCode,
+          type: /\b(exam|ujian|kuis|quiz|uts|uas)\b/i.test(cleaned) ? "EXAM" : "ASSIGNMENT",
+          pipeline: "Manual Paste",
+          sourcePlatform: platform,
+          title: cleaned.slice(0, 72),
+          dueDate,
+          postedDate: new Date().toISOString(),
+          effortLabel: "Medium",
+          effortMinutes: 120,
+          urgencyScore: 80,
+          mergedCount: 1,
+          isCompleted: false,
+          sourceUrl: ""
+        };
+
+        state.items.unshift(newItem);
+        state.announcements.unshift({
+          id: `ann-${Date.now()}`,
+          tag: `EXTRACTED · ${platform}`,
+          title: newItem.title,
+          body: `${newItem.courseName} · Due ${formatTaskDue(dueDate)}`,
+          sourcePlatform: platform,
+          sourceUrl: "",
+          linkedTaskId: newId,
+          highlighted: true
+        });
+
+        state.usingSampleData = false;
+        saveLocalFallback();
+        sendToExtension("INGEST_BATCH", { candidates: [newItem] });
+        document.getElementById("extractModal").classList.remove("open");
+        renderAll();
+        showToast("Extracted deadline & discarded raw text.");
+      });
+
+      document.getElementById("manualDeadlineForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = document.getElementById("manualTitleInput").value.trim();
+        const courseRaw = document.getElementById("manualCourseInput").value.trim();
+        const dueDate = document.getElementById("manualDueInput").value;
+        const effortLabel = document.getElementById("manualEffortSelect").value;
+        const effortMinutes = effortLabel === "Large" ? 180 : effortLabel === "Small" ? 30 : 120;
+
+        const codeMatch = courseRaw.match(/^([A-Z]{2,4}\d{4})\s*(.*)$/i);
+        const courseCode = codeMatch ? codeMatch[1].toUpperCase() : "GEN";
+        const courseName = codeMatch && codeMatch[2] ? codeMatch[2].trim() : courseRaw;
+
+        const newItem = {
+          id: `manual-${Date.now()}`,
+          courseCode,
+          courseName,
+          type: "ASSIGNMENT",
+          pipeline: "Manual / Edit",
+          sourcePlatform: "Manual",
+          title,
+          dueDate,
+          postedDate: new Date().toISOString(),
+          effortLabel,
+          effortMinutes,
+          urgencyScore: 75,
+          mergedCount: 1,
+          isCompleted: false,
+          sourceUrl: ""
+        };
+
+        state.items.unshift(newItem);
+        state.usingSampleData = false;
+        saveLocalFallback();
+        sendToExtension("INGEST_BATCH", { candidates: [newItem] });
+        e.target.reset();
+        document.getElementById("addDeadlineModal").classList.remove("open");
+        renderAll();
+        showToast("Added deadline to your dashboard.");
+      });
+
+      // Add Matkul Form (Immediately populates Calendar & Week Recap)
+      document.getElementById("addCourseForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const code = document.getElementById("newCourseCode").value.trim().toUpperCase();
+        const name = document.getElementById("newCourseName").value.trim();
+        const class_name = document.getElementById("newCourseClass").value.trim();
+        const dayOffset = Number(document.getElementById("newCourseDay").value);
+        const timeStr = document.getElementById("newCourseTime").value || "11:00";
+        if (!code || !name) return;
+
+        // Avoid duplicate course code entries
+        state.courses = state.courses.filter((c) => c.code.toUpperCase() !== code);
+        state.items = state.items.filter(
+          (it) => !(it.type === "SCHEDULE" && (it.courseCode || "").toUpperCase() === code)
+        );
+
+        const newCourse = {
+          code,
+          name,
+          class_name,
+          dayOffset,
+          timeStr,
+          is_enrolled: true,
+          is_from_six: false
+        };
+
+        state.courses.push(newCourse);
+        const generatedSchedules = buildScheduleItemsForCourse(newCourse, WEEK_MON);
+        state.items.push(...generatedSchedules);
+        state.usingSampleData = false;
+
+        saveLocalFallback();
+        sendToExtension("INGEST_BATCH", { courses: [newCourse], candidates: generatedSchedules });
+        e.target.reset();
+        document.getElementById("newCourseTime").value = "11:00";
+        renderCoursesModalList();
+        renderAll();
+        showToast(`Added ${code} · ${name} to calendar & week recap.`);
+      });
+
+      document.getElementById("askForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("askInput");
+        const q = input.value.trim();
+        if (!q) return;
+        input.value = "";
+
+        const log = document.getElementById("askChatLog");
+        log.innerHTML += `<div class="ask-bubble user">${escapeHtml(q)}</div>`;
+        const reply = answerLocalQuestion(q);
+        log.innerHTML += `<div class="ask-bubble">${escapeHtml(reply).replaceAll("\n", "<br />")}</div>`;
+        log.scrollTop = log.scrollHeight;
+      });
+
+      document.getElementById("viewNextClassFilesBtn").addEventListener("click", () => {
+        window.open(state.nextClassUrl || "https://edunex.itb.ac.id/", "_blank", "noopener,noreferrer");
+      });
+
+      document.getElementById("importJsonTriggerBtn").addEventListener("click", () => {
+        document.getElementById("jsonFileInput").click();
+      });
+
+      document.getElementById("jsonFileInput").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            const importedItems = Array.isArray(parsed) ? parsed : parsed.items || [];
+            if (importedItems.length > 0) {
+              state.items = importedItems;
+              state.usingSampleData = false;
+              saveLocalFallback();
+              renderAll();
+              showToast(`Imported ${importedItems.length} items from JSON.`);
+            }
+          } catch (_err) {
+            showToast("Invalid JSON file.");
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("privacyExportJsonBtn").addEventListener("click", () => {
+        const blob = new Blob(
+          [JSON.stringify({ items: state.items, courses: state.courses }, null, 2)],
+          { type: "application/json" }
+        );
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "ganesmart-local-export.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      // Boot
+      loadLocalFallback();
+      renderAll();
+      window.postMessage({ source: SOURCE_WEB, action: "PING" }, window.location.origin);
+    })();
+  </script>
+</body>
+</html>
