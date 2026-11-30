@@ -15,7 +15,9 @@
     "*://*.microsoft.com/*",
     "*://*.office.com/*",
     "*://outlook.live.com/*",
-    "*://classroom.google.com/*"
+    "*://classroom.google.com/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
   ],
   "action": {
     "default_popup": "popup.html"
@@ -37,6 +39,14 @@
       "js": ["content.js"],
       "all_frames": true,
       "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": ["web_bridge.js"],
+      "run_at": "document_start"
     }
   ]
 }
