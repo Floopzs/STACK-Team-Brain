@@ -6,16 +6,16 @@
   <title>Ganesmart — Your campus, connected</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --navy: #283959;
       --white: #FFFFFF;
       --slate: #BAC2D4;
       --navy-hover: #1f2d47;
-      --navy-tint: rgba(40, 57, 89, 0.08);
-      --border-soft: rgba(40, 57, 89, 0.18);
-      --text-muted: rgba(40, 57, 89, 0.72);
+      --navy-tint: rgba(40, 57, 89, 0.07);
+      --border-soft: rgba(40, 57, 89, 0.15);
+      --text-muted: rgba(40, 57, 89, 0.68);
     }
 
     * {
@@ -32,7 +32,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      line-height: 1.4;
+      line-height: 1.35;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -54,12 +54,27 @@
       text-decoration: underline;
     }
 
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(40, 57, 89, 0.22);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(40, 57, 89, 0.4);
+    }
+
     /* TOP NAVIGATION BAR */
     .topbar {
       background-color: var(--navy);
       color: var(--white);
-      height: 56px;
-      padding: 0 24px;
+      height: 50px;
+      padding: 0 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -72,14 +87,14 @@
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
     }
 
@@ -87,23 +102,23 @@
       background: transparent;
       border: none;
       color: var(--white);
-      font-size: 18px;
+      font-size: 17px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4px;
+      padding: 3px;
     }
 
     .brand-name {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--white);
     }
 
     .brand-tagline {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--slate);
       display: flex;
       align-items: center;
@@ -113,26 +128,26 @@
     .team-badge {
       color: var(--white);
       font-weight: 700;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.15);
       padding: 2px 8px;
       border-radius: 6px;
-      font-size: 11.5px;
+      font-size: 11px;
     }
 
     .topbar-right {
       display: flex;
       align-items: center;
-      gap: 24px;
-      font-size: 13px;
+      gap: 18px;
+      font-size: 12.5px;
     }
 
     .nav-tab {
       background: transparent;
       border: none;
       color: var(--slate);
-      font-size: 13px;
+      font-size: 12.5px;
       cursor: pointer;
-      padding: 6px 2px;
+      padding: 5px 2px;
       border-bottom: 2px solid transparent;
     }
 
@@ -143,19 +158,19 @@
     }
 
     .ext-pill {
-      font-size: 11px;
-      padding: 3px 9px;
+      font-size: 10.5px;
+      padding: 3px 8px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.14);
       color: var(--white);
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .ext-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: var(--slate);
     }
@@ -168,19 +183,19 @@
     .app-shell {
       display: flex;
       flex: 1;
-      min-height: calc(100vh - 56px);
+      min-height: calc(100vh - 50px);
     }
 
-    /* LEFT SIDEBAR */
+    /* COMPACT LEFT SIDEBAR */
     .sidebar {
-      width: 210px;
+      width: 196px;
       flex-shrink: 0;
       background-color: var(--navy);
       color: var(--white);
-      padding: 20px 16px 28px;
+      padding: 14px 12px 20px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 8px;
       transition: width 0.2s ease, padding 0.2s ease;
     }
 
@@ -190,23 +205,25 @@
       overflow: hidden;
     }
 
-    .sidebar-header h2 {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--white);
-      margin-bottom: 2px;
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2px 2px;
     }
 
-    .sidebar-header p {
-      font-size: 11px;
-      color: var(--slate);
+    .sidebar-header h2 {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.01em;
     }
 
     .source-card {
       background-color: var(--white);
       color: var(--navy);
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: 10px;
+      padding: 8px 10px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -215,17 +232,55 @@
     .source-card-top {
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .source-brand-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .source-icon-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #f4f6fa;
+      border: 1px solid rgba(40, 57, 89, 0.1);
+    }
+
+    .source-icon-box img,
+    .source-icon-box svg {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .source-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .source-check {
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       border-radius: 50%;
       background-color: var(--navy);
       color: var(--white);
       border: none;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -240,30 +295,17 @@
       border: 1.5px solid var(--navy);
     }
 
-    .source-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--navy);
-    }
-
-    .source-desc {
-      font-size: 11px;
-      color: var(--text-muted);
-      line-height: 1.35;
-    }
-
     .btn-navy-sm {
       background-color: var(--navy);
       color: var(--white);
       border: 1px solid var(--navy);
-      border-radius: 7px;
-      padding: 6px 10px;
-      font-size: 11px;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
       width: 100%;
-      margin-top: 2px;
     }
 
     .btn-navy-sm:hover {
@@ -274,14 +316,13 @@
       background-color: var(--white);
       color: var(--navy);
       border: 1px solid var(--border-soft);
-      border-radius: 7px;
-      padding: 6px 10px;
-      font-size: 11px;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
       width: 100%;
-      margin-top: 2px;
     }
 
     .btn-outline-sm:hover {
@@ -289,19 +330,19 @@
     }
 
     .sidebar-footer-actions {
-      margin-top: 6px;
+      margin-top: 4px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .btn-white-full {
       background-color: var(--white);
       color: var(--navy);
       border: none;
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 11.5px;
+      border-radius: 7px;
+      padding: 7px 8px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       width: 100%;
@@ -311,51 +352,46 @@
       background-color: #f1f4f9;
     }
 
-    .sidebar-footnote {
-      font-size: 10px;
-      color: var(--slate);
-      line-height: 1.4;
-      margin-top: 2px;
-    }
-
     /* MAIN CONTENT AREA */
     .main-area {
       flex: 1;
-      padding: 24px 28px 40px;
-      max-width: 1320px;
+      padding: 16px 22px 28px;
+      max-width: 1340px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
-    /* WELCOME HEADER */
+    /* COMPACT WELCOME HEADER */
     .welcome-row {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 20px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
     .welcome-title {
-      font-size: 26px;
+      font-size: 21px;
       font-weight: 700;
       color: var(--navy);
       letter-spacing: -0.02em;
     }
 
     .welcome-sub {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--text-muted);
-      margin-top: 3px;
+      margin-top: 1px;
     }
 
     .sync-cluster {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .sync-meta {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-muted);
     }
 
@@ -363,9 +399,9 @@
       background-color: var(--navy);
       color: var(--white);
       border: none;
-      border-radius: 8px;
-      padding: 9px 22px;
-      font-size: 12.5px;
+      border-radius: 7px;
+      padding: 7px 16px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -374,11 +410,81 @@
       background-color: var(--navy-hover);
     }
 
+    /* TOP BANNER: YOUR NEXT CLASS */
+    .next-class-card {
+      background-color: var(--navy);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 11px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 6px rgba(40, 57, 89, 0.12);
+    }
+
+    .next-class-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .next-class-pill {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--white);
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .next-class-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .next-class-links {
+      font-size: 11.5px;
+      color: var(--slate);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .next-class-links a {
+      color: var(--slate);
+    }
+
+    .next-class-links a:hover {
+      color: var(--white);
+    }
+
+    .btn-view-files {
+      background-color: var(--white);
+      color: var(--navy);
+      border: none;
+      border-radius: 7px;
+      padding: 6px 14px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-view-files:hover {
+      background-color: #eef2f8;
+    }
+
     /* DASHBOARD CARDS */
     .card {
       background-color: var(--white);
-      border-radius: 14px;
-      padding: 20px 22px;
+      border-radius: 12px;
+      padding: 14px 16px;
       box-shadow: 0 1px 3px rgba(40, 57, 89, 0.06);
       display: flex;
       flex-direction: column;
@@ -387,19 +493,18 @@
     .card-navy {
       background-color: var(--navy);
       color: var(--white);
-      border-radius: 14px;
-      padding: 20px 22px;
+      border-radius: 12px;
+      padding: 15px 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    /* TOP GRID: TASKS + ANNOUNCEMENTS (Equal height stretch) */
+    /* COMPACT TOP GRID: TASKS + ANNOUNCEMENTS */
     .grid-top {
       display: grid;
-      grid-template-columns: 1.55fr 0.85fr;
-      gap: 18px;
-      margin-bottom: 18px;
+      grid-template-columns: 1.5fr 0.9fr;
+      gap: 14px;
       align-items: stretch;
     }
 
@@ -407,34 +512,42 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
-      gap: 10px;
+      margin-bottom: 8px;
+      gap: 8px;
     }
 
     .section-title {
-      font-size: 17px;
+      font-size: 15.5px;
       font-weight: 700;
       color: var(--navy);
     }
 
     .section-caption {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-muted);
     }
 
-    /* TABS & FILTERS */
-    .tab-row {
+    /* COMPACT TABS & FILTERS */
+    .controls-compact-bar {
       display: flex;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border-soft);
       flex-wrap: wrap;
     }
 
+    .tab-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
     .pill-tab {
-      border-radius: 7px;
-      padding: 6px 14px;
-      font-size: 12px;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       border: 1px solid var(--border-soft);
@@ -448,70 +561,61 @@
       border-color: var(--navy);
     }
 
-    .filter-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border-soft);
-      flex-wrap: wrap;
-    }
-
     .filter-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
     .select-pill {
       border: 1px solid var(--border-soft);
       background-color: var(--white);
-      border-radius: 7px;
-      padding: 6px 12px;
-      font-size: 12px;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--navy);
       cursor: pointer;
     }
 
-    /* TASK LIST */
+    /* SCROLLABLE COMPACT TASK LIST */
     .task-list {
       display: flex;
       flex-direction: column;
-      flex: 1;
+      max-height: 215px;
+      overflow-y: auto;
+      padding-right: 4px;
     }
 
     .task-row {
       display: grid;
-      grid-template-columns: 26px 22px 1fr auto;
+      grid-template-columns: 20px 18px 1fr auto;
       align-items: center;
-      gap: 10px;
-      padding: 13px 4px;
+      gap: 8px;
+      padding: 8px 4px;
       border-bottom: 1px solid var(--border-soft);
       transition: background-color 0.2s ease;
     }
 
     .task-row.flash-highlight {
       background-color: var(--navy-tint);
-      border-radius: 8px;
+      border-radius: 6px;
     }
 
     .task-row:last-child {
       border-bottom: none;
-      padding-bottom: 2px;
     }
 
     .task-index {
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--text-muted);
     }
 
     .task-checkbox {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       border-radius: 4px;
       border: 1.5px solid var(--slate);
       appearance: none;
@@ -531,25 +635,25 @@
     .task-checkbox:checked::after {
       content: "✓";
       color: var(--white);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
     }
 
     .task-main-title {
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--navy);
     }
 
     .task-main-title.completed {
       text-decoration: line-through;
-      opacity: 0.6;
+      opacity: 0.55;
     }
 
     .task-sub-meta {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 1px;
     }
 
     .task-right {
@@ -557,35 +661,28 @@
     }
 
     .task-due {
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--navy);
     }
 
     .task-effort {
-      font-size: 11.5px;
+      font-size: 10.5px;
       color: var(--text-muted);
-      margin-top: 2px;
     }
 
-    /* ANNOUNCEMENTS COLUMN (Matched height with Tasks) */
-    .ann-subtitle {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-soft);
-    }
-
+    /* COMPACT SCROLLABLE ANNOUNCEMENTS COLUMN */
     .ann-list {
       display: flex;
       flex-direction: column;
-      flex: 1;
+      max-height: 175px;
       overflow-y: auto;
+      padding-right: 4px;
+      border-top: 1px solid var(--border-soft);
     }
 
     .ann-item {
-      padding: 11px 6px;
+      padding: 7px 6px;
       border-bottom: 1px solid var(--border-soft);
       cursor: pointer;
       border-radius: 6px;
@@ -598,9 +695,9 @@
 
     .ann-item.highlighted {
       background-color: var(--slate);
-      margin: 8px 0;
-      padding: 11px 12px;
-      border-radius: 8px;
+      margin: 5px 0;
+      padding: 7px 9px;
+      border-radius: 7px;
       border-bottom: none;
     }
 
@@ -609,53 +706,48 @@
     }
 
     .ann-tag {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
       letter-spacing: 0.03em;
       text-transform: uppercase;
       color: var(--navy);
-      margin-bottom: 3px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      margin-bottom: 1px;
     }
 
     .ann-title {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--navy);
     }
 
     .ann-body {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .ann-actions-footer {
       margin-top: auto;
-      padding-top: 12px;
-    }
-
-    .ann-actions-label {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-bottom: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-soft);
     }
 
     .btn-pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 6px;
     }
 
     .btn-outline-md {
       background-color: var(--white);
       color: var(--navy);
       border: 1px solid var(--border-soft);
-      border-radius: 7px;
-      padding: 8px 10px;
-      font-size: 12px;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
@@ -668,23 +760,22 @@
     /* MIDDLE GRID: CALENDAR + ASK GANESMART */
     .grid-mid {
       display: grid;
-      grid-template-columns: 1.55fr 0.85fr;
-      gap: 18px;
-      margin-bottom: 18px;
+      grid-template-columns: 1.5fr 0.9fr;
+      gap: 14px;
       align-items: stretch;
     }
 
     .cal-header-actions {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .cal-split {
       display: grid;
-      grid-template-columns: 235px 1fr;
-      gap: 22px;
-      margin-top: 14px;
+      grid-template-columns: 215px 1fr;
+      gap: 18px;
+      margin-top: 6px;
       flex: 1;
     }
 
@@ -692,11 +783,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     .month-label {
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 700;
     }
 
@@ -706,41 +797,41 @@
     }
 
     .arrow-btn {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
       border: 1px solid var(--border-soft);
       background: var(--white);
       cursor: pointer;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
     }
 
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 4px 2px;
+      gap: 3px 2px;
       text-align: center;
-      font-size: 11.5px;
+      font-size: 11px;
     }
 
     .cal-dow {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--text-muted);
-      padding-bottom: 4px;
+      padding-bottom: 2px;
     }
 
     .cal-day {
-      height: 28px;
-      border-radius: 6px;
+      height: 24px;
+      border-radius: 5px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       position: relative;
-      font-size: 11.5px;
+      font-size: 11px;
     }
 
     .cal-day.muted {
@@ -759,12 +850,12 @@
     }
 
     .cal-dot {
-      width: 4px;
-      height: 4px;
+      width: 3.5px;
+      height: 3.5px;
       border-radius: 50%;
       background-color: var(--navy);
       position: absolute;
-      bottom: 3px;
+      bottom: 2px;
     }
 
     .cal-day.selected-day .cal-dot {
@@ -772,33 +863,26 @@
     }
 
     .cal-today-label {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      margin-top: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .cal-academic-note {
-      font-size: 11px;
-      color: var(--text-muted);
       margin-top: 8px;
+      color: var(--text-muted);
     }
 
     /* THIS WEEK AGENDA */
     .week-title {
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
 
     .week-row {
       display: grid;
-      grid-template-columns: 62px 1fr;
-      gap: 8px;
-      padding: 8px 0;
+      grid-template-columns: 56px 1fr;
+      gap: 6px;
+      padding: 6px 0;
       border-bottom: 1px solid var(--border-soft);
-      font-size: 11.5px;
+      font-size: 11px;
     }
 
     .week-row:last-of-type {
@@ -806,55 +890,55 @@
     }
 
     .week-day-tag {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--navy);
     }
 
     .week-events {
       color: var(--navy);
-      line-height: 1.45;
+      line-height: 1.35;
     }
 
     .cal-footer-link {
       text-align: right;
-      margin-top: 8px;
-      padding-top: 8px;
+      margin-top: 6px;
+      padding-top: 6px;
       border-top: 1px solid var(--border-soft);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
     }
 
     /* ASK GANESMART CARD */
     .ask-title {
-      font-size: 17px;
+      font-size: 15.5px;
       font-weight: 700;
       color: var(--white);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .ask-desc {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--slate);
-      line-height: 1.45;
+      line-height: 1.35;
     }
 
     .ask-chat-log {
-      margin: 14px 0;
+      margin: 10px 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      max-height: 185px;
+      gap: 6px;
+      max-height: 145px;
       overflow-y: auto;
     }
 
     .ask-bubble {
       background: rgba(255, 255, 255, 0.12);
       color: var(--white);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 11.5px;
-      line-height: 1.4;
+      border-radius: 7px;
+      padding: 7px 9px;
+      font-size: 11px;
+      line-height: 1.35;
     }
 
     .ask-bubble.user {
@@ -867,7 +951,7 @@
     .ask-form {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .ask-input-wrap {
@@ -880,70 +964,25 @@
       background-color: var(--white);
       color: var(--navy);
       border: none;
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 12px;
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 11.5px;
     }
 
     .ask-send-btn {
       background-color: var(--slate);
       color: var(--navy);
       border: none;
-      border-radius: 8px;
+      border-radius: 7px;
       padding: 0 12px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
 
     .ask-sources {
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--slate);
-    }
-
-    /* BOTTOM BANNER: YOUR NEXT CLASS */
-    .next-class-card {
-      background-color: var(--white);
-      border-radius: 14px;
-      padding: 18px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .next-class-label {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--navy);
-    }
-
-    .next-class-name {
-      font-size: 13px;
-      color: var(--navy);
-      margin-top: 3px;
-    }
-
-    .next-class-links {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
-    .btn-view-files {
-      background-color: var(--white);
-      color: var(--navy);
-      border: 1px solid var(--border-soft);
-      border-radius: 8px;
-      padding: 9px 22px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-view-files:hover {
-      background-color: var(--navy-tint);
     }
 
     /* MODALS */
@@ -965,10 +1004,10 @@
     .modal-box {
       background: var(--white);
       color: var(--navy);
-      border-radius: 14px;
+      border-radius: 12px;
       width: 100%;
-      max-width: 540px;
-      padding: 22px;
+      max-width: 520px;
+      padding: 18px 20px;
       box-shadow: 0 12px 32px rgba(40, 57, 89, 0.25);
       max-height: 88vh;
       overflow-y: auto;
@@ -978,31 +1017,31 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .modal-head h3 {
-      font-size: 17px;
+      font-size: 15.5px;
       font-weight: 700;
     }
 
     .modal-close {
       background: transparent;
       border: none;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       cursor: pointer;
     }
 
     .form-field {
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .form-field label {
       display: block;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .form-field input,
@@ -1010,37 +1049,37 @@
     .form-field textarea {
       width: 100%;
       border: 1px solid var(--border-soft);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 12.5px;
+      border-radius: 7px;
+      padding: 7px 9px;
+      font-size: 12px;
     }
 
     .privacy-list {
-      font-size: 12.5px;
-      line-height: 1.55;
+      font-size: 12px;
+      line-height: 1.5;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .course-pill-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 0;
+      padding: 7px 0;
       border-bottom: 1px solid var(--border-soft);
-      font-size: 12.5px;
+      font-size: 12px;
     }
 
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      bottom: 16px;
+      right: 16px;
       background: var(--navy);
       color: var(--white);
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 12.5px;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 12px;
       font-weight: 700;
       box-shadow: 0 6px 18px rgba(40, 57, 89, 0.25);
       opacity: 0;
@@ -1070,7 +1109,7 @@
       .sidebar.mobile-open {
         display: flex;
         position: fixed;
-        top: 56px;
+        top: 50px;
         bottom: 0;
         left: 0;
         z-index: 50;
@@ -1103,69 +1142,87 @@
   </header>
 
   <div class="app-shell">
-    <!-- LEFT SIDEBAR -->
+    <!-- COMPACT LEFT SIDEBAR WITH PNG PLATFORM ICONS -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
-        <h2>Sources &amp; privacy</h2>
-        <p>Choose apps to sync.</p>
+        <h2>Sources</h2>
       </div>
 
       <!-- Edunex -->
       <div class="source-card">
         <div class="source-card-top">
+          <div class="source-brand-left">
+            <span class="source-icon-box">
+              <img src="logo.png" alt="Edunex" onerror="this.outerHTML='<svg viewBox=\'0 0 24 24\' fill=\'#283959\'><circle cx=\'12\' cy=\'12\' r=\'9\'/></svg>';" />
+            </span>
+            <span class="source-title">Edunex</span>
+          </div>
           <button class="source-check" data-source-toggle="edunexEnabled" title="Toggle Edunex">✓</button>
-          <span class="source-title">Edunex</span>
         </div>
-        <div class="source-desc">Direct sync · all courses<br />No screen scanning</div>
-        <button class="btn-navy-sm" data-sync-platform="Edunex">Sync courses →</button>
+        <button class="btn-navy-sm" data-sync-platform="Edunex">Sync →</button>
       </div>
 
       <!-- SIX -->
       <div class="source-card">
         <div class="source-card-top">
+          <div class="source-brand-left">
+            <span class="source-icon-box">
+              <img src="SIX-ITB-large.png" alt="SIX" onerror="this.outerHTML='<svg viewBox=\'0 0 24 24\'><rect width=\'24\' height=\'24\' rx=\'5\' fill=\'#004282\'/><text x=\'12\' y=\'16\' font-size=\'10\' font-weight=\'bold\' fill=\'#fff\' text-anchor=\'middle\'>SIX</text></svg>';" />
+            </span>
+            <span class="source-title">SIX</span>
+          </div>
           <button class="source-check" data-source-toggle="sixEnabled" title="Toggle SIX">✓</button>
-          <span class="source-title">SIX</span>
         </div>
-        <div class="source-desc">Direct sync<br />Schedule, announcements<br />Academic calendar feed</div>
         <button class="btn-outline-sm" data-open-platform="https://six.itb.ac.id/app/mahasiswa/kelas/jadwal/mahasiswa">Open SIX ↗</button>
       </div>
 
       <!-- Teams -->
       <div class="source-card">
         <div class="source-card-top">
+          <div class="source-brand-left">
+            <span class="source-icon-box">
+              <img src="Teams.png" alt="Teams" onerror="this.outerHTML='<svg viewBox=\'0 0 24 24\'><rect width=\'24\' height=\'24\' rx=\'5\' fill=\'#5059C9\'/><text x=\'12\' y=\'16\' font-size=\'12\' font-weight=\'bold\' fill=\'#fff\' text-anchor=\'middle\'>T</text></svg>';" />
+            </span>
+            <span class="source-title">Teams</span>
+          </div>
           <button class="source-check" data-source-toggle="teamsEnabled" title="Toggle Teams">✓</button>
-          <span class="source-title">Teams</span>
         </div>
-        <div class="source-desc">Screen reader · all courses</div>
-        <button class="btn-navy-sm" data-sync-platform="Teams">Sync courses →</button>
+        <button class="btn-navy-sm" data-sync-platform="Teams">Sync →</button>
       </div>
 
       <!-- Outlook -->
       <div class="source-card">
         <div class="source-card-top">
+          <div class="source-brand-left">
+            <span class="source-icon-box">
+              <img src="Outlook.png" alt="Outlook" onerror="this.outerHTML='<svg viewBox=\'0 0 24 24\'><rect width=\'24\' height=\'24\' rx=\'5\' fill=\'#0078D4\'/><text x=\'12\' y=\'16\' font-size=\'12\' font-weight=\'bold\' fill=\'#fff\' text-anchor=\'middle\'>O</text></svg>';" />
+            </span>
+            <span class="source-title">Outlook</span>
+          </div>
           <button class="source-check" data-source-toggle="outlookEnabled" title="Toggle Outlook">✓</button>
-          <span class="source-title">Outlook</span>
         </div>
-        <div class="source-desc">Screen reader · all email<br />No OAuth</div>
         <button class="btn-outline-sm" data-open-platform="https://outlook.cloud.microsoft/mail/">Open Outlook ↗</button>
       </div>
 
       <!-- Classroom -->
       <div class="source-card">
         <div class="source-card-top">
+          <div class="source-brand-left">
+            <span class="source-icon-box">
+              <img src="Google_Classroom_Logo.png" alt="Classroom" onerror="this.outerHTML='<svg viewBox=\'0 0 24 24\'><rect width=\'24\' height=\'24\' rx=\'4\' fill=\'#F4B400\'/><rect x=\'3\' y=\'3\' width=\'18\' height=\'18\' rx=\'2\' fill=\'#0F9D58\'/><circle cx=\'12\' cy=\'10\' r=\'2.5\' fill=\'#fff\'/><path d=\'M7 17c0-2.5 10-2.5 10 0\' fill=\'#fff\'/></svg>';" />
+            </span>
+            <span class="source-title">Classroom</span>
+          </div>
           <button class="source-check" data-source-toggle="classroomEnabled" title="Toggle Classroom">✓</button>
-          <span class="source-title">Classroom</span>
         </div>
-        <div class="source-desc">Screen reader · all courses<br />No Google sign-in / OAuth</div>
-        <button class="btn-navy-sm" data-sync-platform="Google Classroom">Sync courses →</button>
+        <button class="btn-navy-sm" data-sync-platform="Google Classroom">Sync →</button>
       </div>
 
       <div class="sidebar-footer-actions">
         <button class="btn-white-full" id="sidebarSyncAllBtn">Sync all</button>
-        <button class="btn-white-full" id="sidebarDeleteAllBtn">Delete all saved data</button>
-        <button class="btn-white-full" id="importJsonTriggerBtn" style="font-size:10.5px;">Import JSON backup</button>
+        <button class="btn-white-full" id="sidebarDeleteAllBtn">Clear saved data</button>
+        <button class="btn-white-full" id="importJsonTriggerBtn" style="font-size:10.5px;">Import JSON</button>
         <input type="file" id="jsonFileInput" accept=".json" hidden />
-        <div class="sidebar-footnote">SIX academic feed: /KalenderPendidikan-ics</div>
       </div>
     </aside>
 
@@ -1175,7 +1232,7 @@
       <div class="welcome-row">
         <div>
           <h1 class="welcome-title">Welcome back, i’m stacking it</h1>
-          <div class="welcome-sub" id="welcomeSubtitle">Loading today’s schedule...</div>
+          <div class="welcome-sub" id="welcomeSubtitle">Loading schedule...</div>
         </div>
         <div class="sync-cluster">
           <span class="sync-meta" id="lastSyncedLabel">Synced just now</span>
@@ -1183,61 +1240,67 @@
         </div>
       </div>
 
-      <!-- TOP GRID: TASKS + ANNOUNCEMENTS -->
+      <!-- TOP BANNER: YOUR NEXT CLASS -->
+      <section class="next-class-card" id="nextClassBanner">
+        <div class="next-class-left">
+          <span class="next-class-pill">Next class</span>
+          <span class="next-class-name" id="nextClassTitle">Checking schedule...</span>
+          <span class="next-class-links" id="nextClassLinks"></span>
+        </div>
+        <button class="btn-view-files" id="viewNextClassFilesBtn">View files ↗</button>
+      </section>
+
+      <!-- COMPACT TOP GRID: TASKS + ANNOUNCEMENTS -->
       <section class="grid-top">
         <!-- TASKS CARD -->
         <div class="card">
           <div class="section-header-row">
             <h2 class="section-title">Tasks</h2>
-            <span class="section-caption">Local completion · ↗ Original post</span>
+            <div class="tab-row">
+              <button class="pill-tab active" data-task-tab="active" id="tabActiveBtn">Active · 0</button>
+              <button class="pill-tab" data-task-tab="finished" id="tabFinishedBtn">Done</button>
+              <button class="pill-tab" data-task-tab="pastdue" id="tabPastDueBtn">Overdue</button>
+            </div>
           </div>
 
-          <div class="tab-row">
-            <button class="pill-tab active" data-task-tab="active" id="tabActiveBtn">Active · 0</button>
-            <button class="pill-tab" data-task-tab="finished" id="tabFinishedBtn">Finished</button>
-            <button class="pill-tab" data-task-tab="pastdue" id="tabPastDueBtn">Past due</button>
-          </div>
-
-          <div class="filter-bar">
+          <div class="controls-compact-bar">
             <div class="filter-left">
               <select class="select-pill" id="courseFilterSelect" aria-label="Filter by course">
                 <option value="ALL">All courses ▾</option>
               </select>
               <select class="select-pill" id="platformFilterSelect" aria-label="Filter by platform">
-                <option value="ALL">All platforms ▾</option>
+                <option value="ALL">All sources ▾</option>
                 <option value="Edunex">Edunex</option>
                 <option value="SIX">SIX</option>
                 <option value="Teams">Teams</option>
                 <option value="Outlook">Outlook</option>
                 <option value="Google Classroom">Classroom</option>
-                <option value="Manual">Manual / Edit</option>
+                <option value="Manual">Manual</option>
               </select>
             </div>
             <select class="select-pill" id="sortSelect" aria-label="Sort tasks">
-              <option value="priority">Sort: effort + deadline ▾</option>
-              <option value="deadline">Sort: earliest deadline ▾</option>
-              <option value="effort">Sort: largest task first ▾</option>
+              <option value="priority">Sort: priority ▾</option>
+              <option value="deadline">Sort: deadline ▾</option>
+              <option value="effort">Sort: largest first ▾</option>
             </select>
           </div>
 
           <div class="task-list" id="taskListContainer"></div>
         </div>
 
-        <!-- ANNOUNCEMENTS CARD (Matched size to Tasks card) -->
+        <!-- ANNOUNCEMENTS CARD -->
         <div class="card">
-          <div class="section-header-row" style="margin-bottom: 4px;">
+          <div class="section-header-row">
             <h2 class="section-title">Announcements</h2>
-            <span class="section-caption" id="annCountLabel">0 updates</span>
+            <span class="section-caption" id="annCountLabel">0</span>
           </div>
-          <div class="ann-subtitle">All your announcements.</div>
 
           <div class="ann-list" id="announcementListContainer"></div>
 
           <div class="ann-actions-footer">
-            <div class="ann-actions-label">Scan missed a post? Paste text from any app.</div>
             <div class="btn-pair">
-              <button class="btn-outline-md" id="openExtractModalBtn">Extract deadlines</button>
-              <button class="btn-outline-md" id="openAddDeadlineModalBtn">Add your deadline</button>
+              <button class="btn-outline-md" id="openExtractModalBtn">+ Paste text</button>
+              <button class="btn-outline-md" id="openAddDeadlineModalBtn">+ Add deadline</button>
             </div>
           </div>
         </div>
@@ -1267,7 +1330,6 @@
               </div>
               <div class="cal-grid" id="calendarGrid"></div>
               <div class="cal-today-label" id="calendarSelectedLabel">Today</div>
-              <div class="cal-academic-note" id="calendarAcademicNote">Academic calendar · Synced with SIX / ICS</div>
             </div>
 
             <!-- This Week View -->
@@ -1301,7 +1363,6 @@
               <button type="submit" class="ask-send-btn">Ask</button>
             </div>
             <div class="ask-sources">
-              Sources:
               <a href="https://edunex.itb.ac.id/" target="_blank" rel="noopener noreferrer">Edunex ↗</a> ·
               <a href="https://classroom.google.com/" target="_blank" rel="noopener noreferrer">Classroom ↗</a> ·
               <a href="https://assignments.edu.cloud.microsoft/" target="_blank" rel="noopener noreferrer">Teams ↗</a>
@@ -1309,46 +1370,33 @@
           </form>
         </div>
       </section>
-
-      <!-- BOTTOM BANNER: YOUR NEXT CLASS -->
-      <section class="next-class-card" id="nextClassBanner">
-        <div>
-          <div class="next-class-label">Your next class</div>
-          <div class="next-class-name" id="nextClassTitle">Checking upcoming schedule...</div>
-          <div class="next-class-links" id="nextClassLinks"></div>
-        </div>
-        <button class="btn-view-files" id="viewNextClassFilesBtn">View files ↗</button>
-      </section>
     </main>
   </div>
 
-  <!-- MODAL 1: EXTRACT DEADLINES (PASTE TEXT -> EPHEMERAL PARSE) -->
+  <!-- MODAL 1: EXTRACT DEADLINES -->
   <div class="modal-backdrop" id="extractModal">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>Extract deadlines from pasted text</h3>
+        <h3>Extract deadline from text</h3>
         <button class="modal-close" data-close-modal="extractModal">✕</button>
       </div>
-      <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">
-        Paste an announcement from Teams, Outlook, Classroom, or WhatsApp. Raw text is discarded immediately after extracting course code, title, and due date.
-      </p>
       <div class="form-field">
-        <label for="pastePlatformSelect">Source platform</label>
+        <label for="pastePlatformSelect">Source</label>
         <select id="pastePlatformSelect">
           <option value="Teams">Teams</option>
           <option value="Outlook">Outlook</option>
-          <option value="Google Classroom">Google Classroom</option>
+          <option value="Google Classroom">Classroom</option>
           <option value="Edunex">Edunex</option>
           <option value="SIX">SIX</option>
         </select>
       </div>
       <div class="form-field">
-        <label for="pasteRawTextarea">Announcement text</label>
-        <textarea id="pasteRawTextarea" rows="4" placeholder="e.g., [IF1210] Tugas Praktikum 3 deadline 2026-12-03 23:59 dikumpulkan di Edunex"></textarea>
+        <label for="pasteRawTextarea">Announcement text (discarded after extraction)</label>
+        <textarea id="pasteRawTextarea" rows="3" placeholder="e.g., [IF1210] Tugas Praktikum 3 deadline 2026-12-03 23:59"></textarea>
       </div>
       <div class="btn-pair">
         <button class="btn-outline-md" data-close-modal="extractModal">Cancel</button>
-        <button class="btn-navy-sm" style="padding:8px; font-size:12px;" id="runExtractBtn">Extract &amp; discard text</button>
+        <button class="btn-navy-sm" style="padding:7px; font-size:11.5px;" id="runExtractBtn">Extract</button>
       </div>
     </div>
   </div>
@@ -1357,16 +1405,16 @@
   <div class="modal-backdrop" id="addDeadlineModal">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>Add your deadline</h3>
+        <h3>Add deadline</h3>
         <button class="modal-close" data-close-modal="addDeadlineModal">✕</button>
       </div>
       <form id="manualDeadlineForm">
         <div class="form-field">
-          <label for="manualTitleInput">Task or deadline title</label>
+          <label for="manualTitleInput">Title</label>
           <input type="text" id="manualTitleInput" required placeholder="e.g., Problem set 05" />
         </div>
         <div class="form-field">
-          <label for="manualCourseInput">Course code &amp; name</label>
+          <label for="manualCourseInput">Course</label>
           <input type="text" id="manualCourseInput" required placeholder="e.g., IF1210 Dasar Pemrograman" />
         </div>
         <div class="form-field">
@@ -1374,7 +1422,7 @@
           <input type="datetime-local" id="manualDueInput" required />
         </div>
         <div class="form-field">
-          <label for="manualEffortSelect">Estimated effort (for priority ranking)</label>
+          <label for="manualEffortSelect">Effort</label>
           <select id="manualEffortSelect">
             <option value="Large">Large · ~3 h</option>
             <option value="Medium" selected>Medium · ~2 h</option>
@@ -1383,57 +1431,51 @@
         </div>
         <div class="btn-pair">
           <button type="button" class="btn-outline-md" data-close-modal="addDeadlineModal">Cancel</button>
-          <button type="submit" class="btn-navy-sm" style="padding:8px; font-size:12px;">Save to dashboard</button>
+          <button type="submit" class="btn-navy-sm" style="padding:7px; font-size:11.5px;">Save</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL 3: ADD / REMOVE MATKUL (Syncs directly with Calendar & Week Recap) -->
+  <!-- MODAL 3: ADD / REMOVE MATKUL -->
   <div class="modal-backdrop" id="coursesModal">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>Add / remove matkul (Calendar &amp; Week Recap)</h3>
+        <h3>Add / remove matkul</h3>
         <button class="modal-close" data-close-modal="coursesModal">✕</button>
       </div>
-      <p style="font-size:11.5px; color:var(--text-muted); margin-bottom:10px;">
-        Adding or removing a course immediately updates your monthly calendar dots, weekly class schedule, and next-class banner.
-      </p>
-      <form id="addCourseForm" style="display:grid; grid-template-columns: 82px 1fr 68px 86px 76px auto; gap:5px; margin-bottom:14px;">
-        <input type="text" id="newCourseCode" placeholder="IF1210" required style="border:1px solid var(--border-soft); border-radius:7px; padding:7px 6px; font-size:11.5px;" />
-        <input type="text" id="newCourseName" placeholder="Course name" required style="border:1px solid var(--border-soft); border-radius:7px; padding:7px 6px; font-size:11.5px;" />
-        <input type="text" id="newCourseClass" placeholder="K-01" style="border:1px solid var(--border-soft); border-radius:7px; padding:7px 6px; font-size:11.5px;" />
-        <select id="newCourseDay" aria-label="Class day" style="border:1px solid var(--border-soft); border-radius:7px; padding:7px 4px; font-size:11.5px;">
+      <form id="addCourseForm" style="display:grid; grid-template-columns: 78px 1fr 62px 76px 76px auto; gap:5px; margin-bottom:12px;">
+        <input type="text" id="newCourseCode" placeholder="IF1210" required style="border:1px solid var(--border-soft); border-radius:6px; padding:6px; font-size:11.5px;" />
+        <input type="text" id="newCourseName" placeholder="Course name" required style="border:1px solid var(--border-soft); border-radius:6px; padding:6px; font-size:11.5px;" />
+        <input type="text" id="newCourseClass" placeholder="K-01" style="border:1px solid var(--border-soft); border-radius:6px; padding:6px; font-size:11.5px;" />
+        <select id="newCourseDay" aria-label="Class day" style="border:1px solid var(--border-soft); border-radius:6px; padding:6px 4px; font-size:11.5px;">
           <option value="0">Mon</option>
           <option value="1">Tue</option>
           <option value="2">Wed</option>
           <option value="3">Thu</option>
           <option value="4">Fri</option>
         </select>
-        <input type="time" id="newCourseTime" value="11:00" required style="border:1px solid var(--border-soft); border-radius:7px; padding:7px 4px; font-size:11.5px;" />
-        <button type="submit" class="btn-navy-sm" style="margin-top:0; padding:7px 10px;">Add</button>
+        <input type="time" id="newCourseTime" value="11:00" required style="border:1px solid var(--border-soft); border-radius:6px; padding:6px 4px; font-size:11.5px;" />
+        <button type="submit" class="btn-navy-sm" style="padding:6px 10px;">Add</button>
       </form>
       <div id="courseModalList"></div>
     </div>
   </div>
 
-  <!-- MODAL 4: SOURCES & PRIVACY COMMITMENT -->
+  <!-- MODAL 4: SOURCES & PRIVACY -->
   <div class="modal-backdrop" id="privacyModal">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>Sources &amp; privacy commitment</h3>
+        <h3>Sources &amp; privacy</h3>
         <button class="modal-close" data-close-modal="privacyModal">✕</button>
       </div>
       <div class="privacy-list">
-        <p><strong>The concept:</strong> a Chrome extension reads the Edunex, SIX, Teams, Outlook, and Classroom pages you already open while logged in. It never asks for your password.</p>
-        <p><strong>What it pulls:</strong> only course name, assignment or announcement title, due date, posted date, and a link back to the original page.</p>
-        <p><strong>What it never touches:</strong> your password or login session, grades, transcripts, student ID details, files you submit, or private messages.</p>
-        <p><strong>What it keeps:</strong> just those deadline items, stored on your own device by default. When Gemini reads an announcement to find the date, only that announcement's text is sent, and it isn't stored afterwards.</p>
-        <p><strong>Your control:</strong> choose which platforms to connect in the left sidebar, inspect every saved item, or delete everything with one click.</p>
+        <p><strong>Local-first:</strong> Ganesmart reads open Edunex, SIX, Teams, Outlook, and Classroom tabs without storing passwords or tokens.</p>
+        <p><strong>Stored fields:</strong> only course code, title, due date, posted date, and source URL on your device.</p>
       </div>
-      <div style="margin-top:16px;" class="btn-pair">
-        <button class="btn-outline-md" id="privacyExportJsonBtn">Download JSON snapshot</button>
-        <button class="btn-navy-sm" style="padding:8px; font-size:12px;" id="privacyDeleteAllBtn">Delete all saved data</button>
+      <div style="margin-top:14px;" class="btn-pair">
+        <button class="btn-outline-md" id="privacyExportJsonBtn">Export JSON</button>
+        <button class="btn-navy-sm" style="padding:7px; font-size:11.5px;" id="privacyDeleteAllBtn">Clear saved data</button>
       </div>
     </div>
   </div>
@@ -1495,7 +1537,6 @@
         const timeStr = course.timeStr || "10:00";
         const scheduleItems = [];
 
-        // Populate 4 weeks around the active week so month & week recap reflect the matkul cleanly
         for (let weekIdx = -1; weekIdx <= 2; weekIdx++) {
           const targetDate = addDays(baseMonday, weekIdx * 7 + dayOffset);
           const dateStr = toLocalDateStr(targetDate);
@@ -1523,6 +1564,7 @@
         const monStr = toLocalDateStr(WEEK_MON);
         const tueStr = toLocalDateStr(addDays(WEEK_MON, 1));
         const wedStr = toLocalDateStr(addDays(WEEK_MON, 2));
+        const thuStr = toLocalDateStr(addDays(WEEK_MON, 3));
         const friStr = toLocalDateStr(addDays(WEEK_MON, 4));
 
         const tasks = [
@@ -1580,6 +1622,24 @@
             mergedCount: 1,
             isCompleted: false,
             sourceUrl: "https://assignments.edu.cloud.microsoft/"
+          },
+          {
+            id: "task-04",
+            courseCode: "MA1101",
+            courseName: "Matematika I",
+            className: "K-03",
+            type: "ASSIGNMENT",
+            pipeline: "Edunex Quiz",
+            sourcePlatform: "Edunex",
+            title: "Kuis Turunan Parsial",
+            dueDate: `${thuStr}T16:00`,
+            postedDate: `${monStr}T12:00`,
+            effortLabel: "Small",
+            effortMinutes: 45,
+            urgencyScore: 74,
+            mergedCount: 1,
+            isCompleted: false,
+            sourceUrl: "https://edunex.itb.ac.id/"
           }
         ];
 
@@ -1590,9 +1650,9 @@
       const SEED_ANNOUNCEMENTS = [
         {
           id: "ann-1",
-          tag: "DEADLINE MOVED · Classroom ↗",
+          tag: "MOVED · Classroom ↗",
           title: "Lab report — Modul 4",
-          body: "Due date moved earlier to Wednesday, 18:00.",
+          body: "Due moved to Wednesday, 18:00.",
           sourcePlatform: "Google Classroom",
           sourceUrl: "https://classroom.google.com/",
           linkedTaskId: "task-02",
@@ -1600,9 +1660,9 @@
         },
         {
           id: "ann-2",
-          tag: "OLDER POST EDITED · Edunex ↗",
+          tag: "EDITED · Edunex ↗",
           title: "Problem set 04 clarification",
-          body: "Dosen added guidance to the original post (2 updates merged).",
+          body: "2 updates merged on original post.",
           sourcePlatform: "Edunex",
           sourceUrl: "https://edunex.itb.ac.id/",
           linkedTaskId: "task-01",
@@ -1612,7 +1672,7 @@
           id: "ann-3",
           tag: "ONLY ON TEAMS ↗",
           title: "Kuliah pengganti & room change",
-          body: "Moved to GKU Timur; posted only in Microsoft Teams.",
+          body: "Moved to GKU Timur.",
           sourcePlatform: "Teams",
           sourceUrl: "https://teams.cloud.microsoft/",
           linkedTaskId: "task-03",
@@ -1642,7 +1702,7 @@
         el.textContent = msg;
         el.classList.add("show");
         clearTimeout(el._timer);
-        el._timer = setTimeout(() => el.classList.remove("show"), 2600);
+        el._timer = setTimeout(() => el.classList.remove("show"), 2400);
       }
 
       function escapeHtml(str = "") {
@@ -1732,18 +1792,18 @@
       function inferEffort(item) {
         if (item.effortLabel && item.effortMinutes) {
           const hrs = item.effortMinutes >= 60
-            ? `~${Math.round(item.effortMinutes / 60)} h`
-            : `~${item.effortMinutes} min`;
+            ? `~${Math.round(item.effortMinutes / 60)}h`
+            : `~${item.effortMinutes}m`;
           return { label: item.effortLabel, duration: hrs, minutes: item.effortMinutes };
         }
         const titleLower = (item.title || "").toLowerCase();
         if (item.type === "EXAM" || /project|problem set|laporan besar|uts|uas/i.test(titleLower)) {
-          return { label: "Large", duration: "~3 h", minutes: 180 };
+          return { label: "Large", duration: "~3h", minutes: 180 };
         }
         if (/reflection|kuis|quiz|absen|survey/i.test(titleLower)) {
-          return { label: "Small", duration: "~30 min", minutes: 30 };
+          return { label: "Small", duration: "~30m", minutes: 30 };
         }
-        return { label: "Medium", duration: "~2 h", minutes: 120 };
+        return { label: "Medium", duration: "~2h", minutes: 120 };
       }
 
       function computeCombinedPriority(item) {
@@ -1787,7 +1847,7 @@
         if (item.sourceUrl) {
           window.open(item.sourceUrl, "_blank", "noopener,noreferrer");
         } else {
-          showToast("Local manual item — no external URL attached.");
+          showToast("Local manual item.");
         }
       }
 
@@ -1831,7 +1891,6 @@
         const activeCount = actionableItems.filter((i) => !i.isCompleted).length;
         document.getElementById("tabActiveBtn").textContent = `Active · ${activeCount}`;
 
-        // Clean subtitle without "Live synced data" or "Sample semester data"
         document.getElementById("welcomeSubtitle").textContent =
           `${formatFullTodayHeader()} · ${activeCount} tasks this week`;
 
@@ -1868,7 +1927,7 @@
 
         const container = document.getElementById("taskListContainer");
         if (filtered.length === 0) {
-          container.innerHTML = `<div style="padding:20px 4px; font-size:12.5px; color:var(--text-muted);">No tasks in this view. Try switching tabs or syncing an open platform tab.</div>`;
+          container.innerHTML = `<div style="padding:16px 4px; font-size:12px; color:var(--text-muted);">No tasks here.</div>`;
           return;
         }
 
@@ -1879,7 +1938,6 @@
             const platformDisplay =
               item.sourcePlatform === "Google Classroom" ? "Classroom" : item.sourcePlatform;
             const secondBadge = item.secondaryPlatform ? ` · ${item.secondaryPlatform} ↗` : " ↗";
-            const mergedNote = (item.mergedCount || 1) > 1 ? ` · ${item.mergedCount} updates merged` : "";
 
             return `
               <div class="task-row" id="task-row-${escapeHtml(item.id)}">
@@ -1899,7 +1957,7 @@
                     ${escapeHtml(item.courseName || item.courseCode)} ·
                     <a href="${escapeHtml(item.sourceUrl || "#")}" data-open-item="${escapeHtml(item.id)}">
                       ${escapeHtml(platformDisplay)}${secondBadge}
-                    </a>${escapeHtml(mergedNote)}
+                    </a>
                   </div>
                 </div>
                 <div class="task-right">
@@ -1921,7 +1979,7 @@
             saveLocalFallback();
             sendToExtension("TOGGLE_COMPLETE", { id });
             renderTasks();
-            showToast("Updated task completion locally.");
+            showToast("Task updated.");
           });
         });
 
@@ -1948,12 +2006,12 @@
             return {
               id: `derived-${it.id}`,
               tag: isMail
-                ? `IMPORTANT MAIL · ${it.sourcePlatform} ↗`
-                : `UPDATED POST (${it.mergedCount}×) · ${it.sourcePlatform} ↗`,
+                ? `MAIL · ${it.sourcePlatform} ↗`
+                : `UPDATED (${it.mergedCount}×) · ${it.sourcePlatform} ↗`,
               title: it.title,
               body: it.dueDate
                 ? `${it.courseName || it.courseCode} · Due ${formatTaskDue(it.dueDate)}`
-                : `${it.courseName || it.courseCode} · Click to open original post`,
+                : `${it.courseName || it.courseCode}`,
               sourcePlatform: it.sourcePlatform,
               sourceUrl: it.sourceUrl,
               linkedTaskId: it.id,
@@ -1968,7 +2026,7 @@
         document.getElementById("annCountLabel").textContent = `${combined.length} updates`;
 
         if (combined.length === 0) {
-          container.innerHTML = `<div style="padding:14px 4px; font-size:12px; color:var(--text-muted);">No announcements right now. Paste any announcement below to extract deadlines.</div>`;
+          container.innerHTML = `<div style="padding:12px 4px; font-size:11.5px; color:var(--text-muted);">No announcements yet.</div>`;
           return;
         }
 
@@ -1976,9 +2034,7 @@
           .map(
             (ann, idx) => `
             <div class="ann-item ${ann.highlighted ? "highlighted" : ""}" data-ann-idx="${idx}">
-              <div class="ann-tag">
-                <span>${escapeHtml(ann.tag)}</span>
-              </div>
+              <div class="ann-tag"><span>${escapeHtml(ann.tag)}</span></div>
               <div class="ann-title">${escapeHtml(ann.title)}</div>
               <div class="ann-body">${escapeHtml(ann.body)}</div>
             </div>
@@ -2121,7 +2177,7 @@
             })
             .sort((a, b) => Date.parse(a.dueDate) - Date.parse(b.dueDate));
 
-          let contentHtml = `<span style="color:var(--text-muted);">No scheduled items</span>`;
+          let contentHtml = `<span style="color:var(--text-muted);">—</span>`;
           if (dayItems.length > 0) {
             const formatted = dayItems.map((it) => {
               const timePart = it.dueDate.slice(11, 16) || "09:00";
@@ -2184,9 +2240,8 @@
         if (upcomingClasses.length === 0) {
           titleEl.textContent = "No remaining classes scheduled";
           linksEl.innerHTML = `
-            <a href="https://six.itb.ac.id/app/mahasiswa/kelas/jadwal/mahasiswa" target="_blank" rel="noopener noreferrer">SIX Jadwal ↗</a> ·
-            <a href="https://edunex.itb.ac.id/" target="_blank" rel="noopener noreferrer">Edunex ↗</a> ·
-            <span>Add a matkul in Calendar to schedule classes</span>
+            <a href="https://six.itb.ac.id/app/mahasiswa/kelas/jadwal/mahasiswa" target="_blank" rel="noopener noreferrer">SIX ↗</a> ·
+            <a href="https://edunex.itb.ac.id/" target="_blank" rel="noopener noreferrer">Edunex ↗</a>
           `;
           state.nextClassUrl = "https://six.itb.ac.id/app/mahasiswa/kelas/jadwal/mahasiswa";
           return;
@@ -2197,12 +2252,11 @@
         const timeStr = formatTaskDue(nextCls.dueDate);
         const classTag = nextCls.className ? ` · ${nextCls.className}` : "";
 
-        titleEl.textContent = `${cleanTitle} (${timeStr})`;
+        titleEl.textContent = `${cleanTitle}${classTag} · ${timeStr}`;
         linksEl.innerHTML = `
           <a href="https://edunex.itb.ac.id/" target="_blank" rel="noopener noreferrer">Edunex ↗</a> ·
           <a href="https://teams.cloud.microsoft/" target="_blank" rel="noopener noreferrer">Teams ↗</a> ·
-          <a href="${escapeHtml(nextCls.sourceUrl || "https://six.itb.ac.id/app/mahasiswa/kelas/jadwal/mahasiswa")}" target="_blank" rel="noopener noreferrer">SIX Jadwal ↗</a>
-          <span>${escapeHtml(classTag)}</span>
+          <a href="${escapeHtml(nextCls.sourceUrl || "https://six.itb.ac.id/app/mahasiswa/kelas/jadwal/mahasiswa")}" target="_blank" rel="noopener noreferrer">SIX ↗</a>
         `;
         state.nextClassUrl = nextCls.sourceUrl || "https://edunex.itb.ac.id/";
       }
@@ -2212,7 +2266,7 @@
           (i) => i.dueDate && !i.isCompleted && isSourceEnabled(i.sourcePlatform)
         );
         if (exportable.length === 0) {
-          showToast("No dated deadlines or classes to export.");
+          showToast("No events to export.");
           return;
         }
 
@@ -2239,7 +2293,7 @@
             `DTSTART:${dtStart}`,
             `DTEND:${dtStart}`,
             `SUMMARY:[${item.courseCode || "ITB"}] ${item.title}`,
-            `DESCRIPTION:Platform: ${item.sourcePlatform} | Link: ${item.sourceUrl || "Local"}`,
+            `DESCRIPTION:Platform: ${item.sourcePlatform}`,
             "END:VEVENT"
           );
         });
@@ -2252,7 +2306,7 @@
         a.download = "ganesmart-schedule.ics";
         a.click();
         URL.revokeObjectURL(url);
-        showToast(`Exported ${exportable.length} events to ganesmart-schedule.ics`);
+        showToast(`Exported ${exportable.length} events.`);
       }
 
       function answerLocalQuestion(question) {
@@ -2262,7 +2316,7 @@
         );
 
         if (activeTasks.length === 0) {
-          return "You currently have zero active tasks across your enabled platforms.";
+          return "Zero active tasks right now.";
         }
 
         if (/most urgent|priority|first|hardest|largest|next task/i.test(q)) {
@@ -2271,14 +2325,14 @@
           );
           const top = sorted[0];
           const effort = inferEffort(top);
-          return `Top priority is "${top.title}" (${top.courseName}, ${effort.label} ${effort.duration}), due ${formatTaskDue(top.dueDate)} on ${top.sourcePlatform}.`;
+          return `Top priority: "${top.title}" (${top.courseName}, ${effort.label} ${effort.duration}), due ${formatTaskDue(top.dueDate)}.`;
         }
 
         if (/count|how many|summary|this week|deadline/i.test(q)) {
           const summary = activeTasks
             .map((t) => `• ${t.title} (${t.courseName}) — ${formatTaskDue(t.dueDate)}`)
             .join("\n");
-          return `You have ${activeTasks.length} active task(s):\n${summary}`;
+          return `${activeTasks.length} active task(s):\n${summary}`;
         }
 
         const matchedCourse = activeTasks.find(
@@ -2289,10 +2343,10 @@
         );
 
         if (matchedCourse) {
-          return `"${matchedCourse.title}" for ${matchedCourse.courseName} is due ${formatTaskDue(matchedCourse.dueDate)} (${matchedCourse.sourcePlatform}).`;
+          return `"${matchedCourse.title}" (${matchedCourse.courseName}) is due ${formatTaskDue(matchedCourse.dueDate)}.`;
         }
 
-        return `You have ${activeTasks.length} active items. Next up is "${activeTasks[0].title}" due ${formatTaskDue(activeTasks[0].dueDate)}.`;
+        return `${activeTasks.length} active items. Next: "${activeTasks[0].title}" due ${formatTaskDue(activeTasks[0].dueDate)}.`;
       }
 
       const DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri"];
@@ -2300,7 +2354,7 @@
       function renderCoursesModalList() {
         const listEl = document.getElementById("courseModalList");
         if (state.courses.length === 0) {
-          listEl.innerHTML = `<div style="font-size:12px; color:var(--text-muted); padding:10px 0;">No active courses. Add one above to populate your calendar &amp; week recap.</div>`;
+          listEl.innerHTML = `<div style="font-size:11.5px; color:var(--text-muted); padding:8px 0;">No active courses.</div>`;
           return;
         }
 
@@ -2312,9 +2366,9 @@
                 <div>
                   <strong>${escapeHtml(c.code)}</strong> · ${escapeHtml(c.name)}
                   ${c.class_name ? `<span style="color:var(--text-muted);">(${escapeHtml(c.class_name)})</span>` : ""}
-                  <span style="color:var(--text-muted); font-size:11.5px;">${escapeHtml(dayTag)}</span>
+                  <span style="color:var(--text-muted); font-size:11px;">${escapeHtml(dayTag)}</span>
                 </div>
-                <button class="btn-outline-sm" style="width:auto; padding:4px 10px;" data-remove-course="${escapeHtml(c.code)}">Remove</button>
+                <button class="btn-outline-sm" style="width:auto; padding:4px 9px;" data-remove-course="${escapeHtml(c.code)}">Remove</button>
               </div>
             `;
           })
@@ -2324,7 +2378,6 @@
           btn.addEventListener("click", () => {
             const code = btn.dataset.removeCourse.toUpperCase();
             state.courses = state.courses.filter((c) => c.code.toUpperCase() !== code);
-            // Also remove all class schedule entries for this matkul from the calendar & week recap
             state.items = state.items.filter(
               (it) => !(it.type === "SCHEDULE" && (it.courseCode || "").toUpperCase() === code)
             );
@@ -2332,7 +2385,7 @@
             saveLocalFallback();
             renderCoursesModalList();
             renderAll();
-            showToast(`Removed ${code} from courses, calendar & week recap.`);
+            showToast(`Removed ${code}.`);
           });
         });
       }
@@ -2372,10 +2425,10 @@
           if (state.extensionConnected) {
             sendToExtension("REQUEST_STATE");
             document.getElementById("lastSyncedLabel").textContent = "Synced just now";
-            showToast(`Synced ${plat} from extension storage.`);
+            showToast(`Synced ${plat}.`);
           } else {
             document.getElementById("lastSyncedLabel").textContent = "Synced just now";
-            showToast(`${plat} ready — open ${plat} in Chrome & click Scan Open Tab in the extension.`);
+            showToast(`${plat} ready.`);
           }
         });
       });
@@ -2389,11 +2442,7 @@
       function triggerFullSync() {
         sendToExtension("REQUEST_STATE");
         document.getElementById("lastSyncedLabel").textContent = "Synced just now";
-        showToast(
-          state.extensionConnected
-            ? "Synced latest items from Ganesmart extension."
-            : "Dashboard refreshed. Load the Chrome extension to pull live tabs."
-        );
+        showToast(state.extensionConnected ? "Synced latest items." : "Dashboard refreshed.");
       }
 
       document.getElementById("topSyncNowBtn").addEventListener("click", triggerFullSync);
@@ -2406,7 +2455,7 @@
         saveLocalFallback();
         sendToExtension("DELETE_ALL_DATA");
         renderAll();
-        showToast("Deleted all saved deadlines, courses cache & announcements.");
+        showToast("Cleared saved data.");
       }
 
       document.getElementById("sidebarDeleteAllBtn").addEventListener("click", handleDeleteAllData);
@@ -2488,7 +2537,7 @@
         rawEl.value = "";
 
         if (!cleaned) {
-          showToast("Paste text first before extracting.");
+          showToast("Paste text first.");
           return;
         }
 
@@ -2535,7 +2584,7 @@
         sendToExtension("INGEST_BATCH", { candidates: [newItem] });
         document.getElementById("extractModal").classList.remove("open");
         renderAll();
-        showToast("Extracted deadline & discarded raw text.");
+        showToast("Extracted & added.");
       });
 
       document.getElementById("manualDeadlineForm").addEventListener("submit", (e) => {
@@ -2575,10 +2624,9 @@
         e.target.reset();
         document.getElementById("addDeadlineModal").classList.remove("open");
         renderAll();
-        showToast("Added deadline to your dashboard.");
+        showToast("Deadline added.");
       });
 
-      // Add Matkul Form (Immediately populates Calendar & Week Recap)
       document.getElementById("addCourseForm").addEventListener("submit", (e) => {
         e.preventDefault();
         const code = document.getElementById("newCourseCode").value.trim().toUpperCase();
@@ -2588,7 +2636,6 @@
         const timeStr = document.getElementById("newCourseTime").value || "11:00";
         if (!code || !name) return;
 
-        // Avoid duplicate course code entries
         state.courses = state.courses.filter((c) => c.code.toUpperCase() !== code);
         state.items = state.items.filter(
           (it) => !(it.type === "SCHEDULE" && (it.courseCode || "").toUpperCase() === code)
@@ -2615,7 +2662,7 @@
         document.getElementById("newCourseTime").value = "11:00";
         renderCoursesModalList();
         renderAll();
-        showToast(`Added ${code} · ${name} to calendar & week recap.`);
+        showToast(`Added ${code}.`);
       });
 
       document.getElementById("askForm").addEventListener("submit", (e) => {
@@ -2653,10 +2700,10 @@
               state.usingSampleData = false;
               saveLocalFallback();
               renderAll();
-              showToast(`Imported ${importedItems.length} items from JSON.`);
+              showToast(`Imported ${importedItems.length} items.`);
             }
           } catch (_err) {
-            showToast("Invalid JSON file.");
+            showToast("Invalid JSON.");
           }
         };
         reader.readAsText(file);
