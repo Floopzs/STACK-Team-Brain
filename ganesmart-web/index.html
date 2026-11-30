@@ -1887,7 +1887,11 @@
             const num = String(idx + 1).padStart(2, "0");
             const platformDisplay =
               item.sourcePlatform === "Google Classroom" ? "Classroom" : item.sourcePlatform;
-            const secondBadge = item.secondaryPlatform ? ` · ${item.secondaryPlatform} ↗` : " ↗";
+            const secondBadge = item.secondaryPlatform
+              ? ` · ${item.secondaryPlatform} ↗`
+              : item.sourceUrl
+              ? " ↗"
+              : "";
 
             return `
               <div class="task-row" id="task-row-${escapeHtml(item.id)}">
@@ -2273,7 +2277,8 @@
             (a, b) => getPriorityValues(b).score - getPriorityValues(a).score
           );
           const top = sorted[0];
-          return `Top priority: "${top.title}" (${top.courseName}), due ${formatTaskDue(top.dueDate)}.`;
+          const dueText = top.dueDate ? `due ${formatTaskDue(top.dueDate)}` : "no due date";
+          return `Top priority: "${top.title}" (${top.courseName}), ${dueText}.`;
         }
 
         if (/count|how many|summary|this week|deadline/i.test(q)) {
@@ -2291,10 +2296,16 @@
         );
 
         if (matchedCourse) {
-          return `"${matchedCourse.title}" (${matchedCourse.courseName}) is due ${formatTaskDue(matchedCourse.dueDate)}.`;
+          const dueText = matchedCourse.dueDate
+            ? `is due ${formatTaskDue(matchedCourse.dueDate)}`
+            : "has no due date";
+          return `"${matchedCourse.title}" (${matchedCourse.courseName}) ${dueText}.`;
         }
 
-        return `${activeTasks.length} active items. Next: "${activeTasks[0].title}" due ${formatTaskDue(activeTasks[0].dueDate)}.`;
+        const firstDue = activeTasks[0].dueDate
+          ? `due ${formatTaskDue(activeTasks[0].dueDate)}`
+          : "no due date";
+        return `${activeTasks.length} active items. Next: "${activeTasks[0].title}" (${firstDue}).`;
       }
 
       const DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri"];
@@ -2490,8 +2501,7 @@
         }
 
         const isoMatch = cleaned.match(/\b(\d{4}-\d{2}-\d{2})(?:[T\s](\d{2}:\d{2}))?\b/);
-        const defaultDue = `${toLocalDateStr(addDays(TODAY, 2))}T23:59`;
-        const dueDate = isoMatch ? `${isoMatch[1]}T${isoMatch[2] || "23:59"}` : defaultDue;
+        const dueDate = isoMatch ? `${isoMatch[1]}T${isoMatch[2] || "23:59"}` : "";
         const codeMatch = cleaned.match(/\b([A-Z]{2,4}\d{4})\b/);
         const courseCode = codeMatch ? codeMatch[1].toUpperCase() : "IF1210";
         const matchedCourse = state.courses.find((c) => c.code === courseCode);
@@ -2518,7 +2528,9 @@
           id: `ann-${Date.now()}`,
           tag: `EXTRACTED · ${platform}`,
           title: newItem.title,
-          body: `${newItem.courseName} · Due ${formatTaskDue(dueDate)}`,
+          body: dueDate
+            ? `${newItem.courseName} · Due ${formatTaskDue(dueDate)}`
+            : `${newItem.courseName} · No due date`,
           sourcePlatform: platform,
           sourceUrl: "",
           linkedTaskId: newId,
@@ -2542,9 +2554,10 @@
         const codeMatch = courseRaw.match(/^([A-Z]{2,4}\d{4})\s*(.*)$/i);
         const courseCode = codeMatch ? codeMatch[1].toUpperCase() : "GEN";
         const courseName = codeMatch && codeMatch[2] ? codeMatch[2].trim() : courseRaw;
+        const newId = `manual-${Date.now()}`;
 
         const newItem = {
-          id: `manual-${Date.now()}`,
+          id: newId,
           courseCode,
           courseName,
           type: "ASSIGNMENT",
@@ -2560,6 +2573,19 @@
         };
 
         state.items.unshift(newItem);
+        state.announcements.unshift({
+          id: `ann-${Date.now()}-manual`,
+          tag: "MANUAL DEADLINE",
+          title,
+          body: dueDate
+            ? `${courseName} · Due ${formatTaskDue(dueDate)}`
+            : `${courseName} · No due date`,
+          sourcePlatform: "Manual",
+          sourceUrl: "",
+          linkedTaskId: newId,
+          highlighted: true
+        });
+
         state.usingSampleData = false;
         saveLocalFallback();
         sendToExtension("INGEST_BATCH", { candidates: [newItem] });
